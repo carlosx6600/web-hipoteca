@@ -4,6 +4,8 @@ Calculadora de hipoteca para España (hipotecalmes.es).
 
 Web estática en un único `index.html`: cálculo de cuota fija, variable y mixta, gastos de compra por comunidad autónoma (ITP / IVA + AJD), modo autopromotor, TAE estimada, amortización y guía de compra.
 
+Diseño moderno estilo Apple / Huawei (diciembre de 2025): hero oscuro con titular grande y tarjeta de ejemplo, fondo gris claro, acento en degradado azul a violeta y rosa, navegación de cristal y tarjeta de resultado oscura.
+
 Archivos:
 - `index.html` — la web completa
 - `robots.txt`
