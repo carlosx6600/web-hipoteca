@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>Calculadora de Hipoteca en España — Cuota, Gastos, TAE y Autopromotor | hipotecalmes.es</title>
+<meta name="description" content="Calcula gratis tu cuota mensual de hipoteca en España: fija, variable y mixta, TAE estimada, gastos e impuestos por comunidad autónoma (ITP, IVA y AJD), tabla de amortización, amortización anticipada y modo autopromotor para construir tu propia casa. Sin registro." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="hipotecalmes.es" />
+<link rel="canonical" href="https://hipotecalmes.es/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:site_name" content="hipotecalmes.es" />
+<meta property="og:title" content="Calculadora de Hipoteca en España — Cuota, Gastos, TAE y Autopromotor" />
+<meta property="og:description" content="Cuota mensual, intereses totales, gastos por comunidad autónoma, tabla de amortización y simulador de autopromoción. Gratis y sin registro." />
+<meta property="og:url" content="https://hipotecalmes.es/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Calculadora de Hipoteca en España — hipotecalmes.es" />
+<meta name="twitter:description" content="Calcula tu cuota, la TAE estimada y todos los gastos de comprar o construir tu vivienda en España." />
+<meta name="theme-color" content="#0b4f5c" />
+<link rel="icon" href="data:," />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "hipotecalmes.es",
+      "url": "https://hipotecalmes.es/",
+      "inLanguage": "es-ES"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Hipoteca en España",
+      "url": "https://hipotecalmes.es/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es-ES",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "description": "Calculadora de cuota hipotecaria con gastos por comunidad autónoma, TAE estimada, tabla de amortización y modo autopromotor."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"¿Cómo se calcula la cuota mensual de una hipoteca?","acceptedAnswer":{"@type":"Answer","text":"En España se usa el sistema francés: la cuota es constante y se calcula con la fórmula cuota = capital × i ÷ (1 − (1 + i)^−n), donde i es el tipo mensual (TIN anual ÷ 12) y n el número de meses."}},
+        {"@type":"Question","name":"¿Qué impuestos pago al comprar una vivienda?","acceptedAnswer":{"@type":"Answer","text":"Si es de segunda mano, el ITP, que fija cada comunidad autónoma (entre el 4 % y el 10 % en tipos generales). Si es obra nueva, IVA del 10 % más el AJD autonómico (entre el 0,5 % y el 1,5 %)."}},
+        {"@type":"Question","name":"¿Qué es una hipoteca autopromotor?","acceptedAnswer":{"@type":"Answer","text":"Es el préstamo para construir tu propia vivienda en un terreno tuyo. El banco entrega el dinero por fases, contra certificaciones de obra, y suele conceder un periodo de carencia en el que solo pagas intereses mientras dura la construcción."}},
+        {"@type":"Question","name":"¿Qué diferencia hay entre TIN y TAE?","acceptedAnswer":{"@type":"Answer","text":"El TIN es el interés puro del préstamo y determina la cuota. La TAE suma comisiones, seguros y otros gastos, y es la cifra que permite comparar el coste real entre bancos."}},
+        {"@type":"Question","name":"¿Merece la pena amortizar anticipadamente?","acceptedAnswer":{"@type":"Answer","text":"Cuanto antes amortices, más intereses ahorras, porque los intereses se calculan sobre el capital pendiente. En variables y mixtas la comisión está limitada por ley; en fijas puede llegar al 2 % los primeros 10 años."}}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef2f4; --surface:#ffffff; --surface-2:#f4f7f8; --ink:#12242b; --muted:#5a6d74;
+    --line:#d7e0e3; --brand:#0b4f5c; --brand-2:#083a44; --accent:#e8a317; --accent-ink:#7a5200;
+    --good:#177245; --good-bg:#e3f2e8; --warn:#9a6a00; --warn-bg:#fdf0d0; --bad:#b42318; --bad-bg:#fdecea;
+    --radius:16px; --bottom-padding:0px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1619; --surface:#142227; --surface-2:#1a2c32; --ink:#eef5f6; --muted:#9db4ba;
+      --line:#2a3f46; --brand:#2a9db3; --brand-2:#0e2c34; --accent:#f2b93b; --accent-ink:#f2b93b;
+      --good:#4cc07c; --good-bg:#173527; --warn:#f2b93b; --warn-bg:#3a2f10; --bad:#ff8a7a; --bad-bg:#3d1d19;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.5}
+  button,select,input{font:inherit;min-height:44px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+  /* Top nav */
+  .topnav{position:sticky;top:0;z-index:20;background:var(--brand-2);color:#fff}
+  .topnav-in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .topnav .brandname{font-weight:800;margin-right:10px;color:#fff;text-decoration:none}
+  .topnav a.nl{color:#d7e8eb;text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 10px;border-radius:8px}
+  .topnav a.nl:hover{background:rgba(255,255,255,.12);color:#fff}
+  /* Header */
+  header.hero{background:linear-gradient(160deg,var(--brand-2),var(--brand));color:#fff;padding:30px 0 64px;margin-bottom:-38px}
+  .hero-in{max-width:1180px;margin:0 auto;padding:0 18px}
+  .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;max-width:680px;color:#d7e8eb;font-size:1.05rem}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.83rem;color:#eaf4f5}
+  .updated{margin-top:14px;font-size:.83rem;color:#b9d4d9}
+  /* Layout */
+  .grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+  @media(min-width:960px){.grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} .sticky{position:sticky;top:64px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+  .card h2{font-size:1.15rem;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-size:.85rem;margin-right:8px;vertical-align:2px}
+  .card h3{font-size:1rem;margin:20px 0 6px}
+  .card p{font-size:.95rem}
+  .sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
+  /* Fields */
+  .field{margin-bottom:18px}
+  .field:last-child{margin-bottom:0}
+  label.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:.95rem;margin-bottom:8px}
+  label.lab .hint{font-weight:400;color:var(--muted);font-size:.8rem;text-align:right}
+  .inputrow{display:flex;gap:10px;align-items:center}
+  .inputbox{flex:1;display:flex;align-items:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
+  .inputbox:focus-within{border-color:var(--brand)}
+  .inputbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:1.05rem;padding:10px 0;outline:none}
+  .inputbox .unit{color:var(--muted);font-weight:600}
+  input[type=range]{width:100%;accent-color:var(--brand);min-height:36px;cursor:pointer}
+  .range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:-4px}
+  select{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:10px 12px;font-weight:600}
+  .cols2{display:grid;grid-template-columns:1fr;gap:0 16px}
+  @media(min-width:560px){.cols2{grid-template-columns:1fr 1fr}}
+  /* Segmented */
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:5px}
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:5px}
+  .seg button,.seg2 button{border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer;padding:10px 4px;min-height:44px}
+  .seg button[aria-pressed="true"],.seg2 button[aria-pressed="true"]{background:var(--brand);color:#fff}
+  .seg button:focus-visible,.seg2 button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .rate-fields{margin-top:16px}
+  .derived{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
+  .derived strong{font-size:1.05rem}
+  /* Result card */
+  .result{background:linear-gradient(165deg,var(--brand-2),var(--brand));color:#fff;border:none}
+  .result h2{color:#fff}
+  .cuota-label{color:#cfe6ea;font-size:.9rem;margin:0}
+  .cuota{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:600;line-height:1.05;margin:2px 0 2px}
+  .cuota small{font-size:1rem;color:#cfe6ea;font-family:"Public Sans",sans-serif}
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .rstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+  .rstat .k{font-size:.78rem;color:#cfe6ea;margin:0 0 2px}
+  .rstat .v{font-weight:600;font-size:1.08rem;margin:0}
+  .donut-row{display:flex;gap:18px;align-items:center;margin-top:20px;background:rgba(255,255,255,.07);border-radius:12px;padding:14px}
+  .donut-row ul{list-style:none;margin:0;padding:0;font-size:.9rem}
+  .donut-row li{margin:5px 0;color:#e6f1f2}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+  .exportrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .btn{border:1.5px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+  .btn.ghost{background:transparent;color:var(--brand)}
+  .result .btn{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff}
+  .btn:hover{filter:brightness(1.08)}
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:.94rem}
+  th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  tr.total td{font-weight:800;border-top:2px solid var(--ink);border-bottom:none;font-size:1rem}
+  .editable-cost{width:92px;text-align:right;border:1.5px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);padding:6px 8px;font-weight:600;min-height:40px}
+  .callout{border-radius:12px;padding:14px 16px;font-size:.95rem;margin-top:14px}
+  .callout.good{background:var(--good-bg);color:var(--good)}
+  .callout.warn{background:var(--warn-bg);color:var(--warn)}
+  .callout.bad{background:var(--bad-bg);color:var(--bad)}
+  .callout.info{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+  .callout strong{display:block;font-size:1.02rem;margin-bottom:2px;color:inherit}
+  .meter{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+  .meter i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .3s}
+  /* Amort table */
+  .tablewrap{max-height:430px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
+  .tablewrap table th{position:sticky;top:0;background:var(--surface);z-index:1}
+  .tablewrap td,.tablewrap th{padding:8px 10px;white-space:nowrap}
+  .toggle{display:inline-flex;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:12px}
+  .toggle button{border:0;background:transparent;border-radius:7px;padding:7px 14px;font-weight:700;color:var(--muted);cursor:pointer;min-height:40px}
+  .toggle button[aria-pressed="true"]{background:var(--brand);color:#fff}
+  /* Chart */
+  .chartbox{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;overflow:hidden}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.83rem;color:var(--muted);margin-top:8px}
+  /* Content */
+  .cols3{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:820px){.cols3{grid-template-columns:repeat(3,1fr)}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .mini h3{margin:0 0 8px;font-size:1.02rem}
+  .mini p{margin:0;color:var(--muted);font-size:.93rem}
+  .section-h{font-size:1.45rem;margin:34px 0 6px;letter-spacing:-.01em}
+  .section-sub{color:var(--muted);margin:0 0 16px;max-width:760px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
+  details p,details li{color:var(--muted);font-size:.95rem}
+  details p{margin:0 0 14px}
+  .note{color:var(--muted);font-size:.83rem}
+  ol.steps{margin:0;padding-left:22px}
+  ol.steps li{margin-bottom:12px;font-size:.95rem}
+  ol.steps li strong{color:var(--ink)}
+  ul.check{list-style:none;margin:0;padding:0}
+  ul.check li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line);font-size:.95rem}
+  ul.check li:last-child{border-bottom:none}
+  ul.check li::before{content:"";position:absolute;left:2px;top:13px;width:14px;height:14px;border-radius:4px;background:var(--good-bg);border:2px solid var(--good)}
+  pre.code{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.78rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .placeholder{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:1px 7px;font-weight:700;font-size:.88em;white-space:nowrap}
+  footer{color:var(--muted);font-size:.85rem;padding:8px 18px 10px;max-width:900px;margin:0 auto;text-align:center}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-bottom:12px}
+  footer nav a{color:var(--brand);font-weight:600;text-decoration:none}
+  .savings-big{font-size:1.5rem;font-weight:600}
+  @media(max-width:560px){
+    .card{padding:17px}
+    .tablewrap table{font-size:.71rem}
+    .tablewrap td,.tablewrap th{padding:7px 3px}
+    table.plain{font-size:.76rem}
+    table.plain td,table.plain th{padding:6px 3px;overflow-wrap:break-word}
+    table.plain th{font-size:.68rem}
+    .rgrid{grid-template-columns:1fr 1fr;gap:9px}
+    .donut-row{flex-direction:row;gap:12px}
+    .seg2{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  @media print{
+    .topnav,.exportrow,.toggle,input[type=range]{display:none!important}
+    body{background:#fff}
+    .card,.mini{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Navegación principal">
+  <div class="topnav-in">
+    <a class="brandname" href="#calculadora">hipotecalmes.es</a>
+    <a class="nl" href="#calculadora">Calculadora</a>
+    <a class="nl" href="#autopromotor">Autopromotor</a>
+    <a class="nl" href="#cuotas-importe">Cuotas por importe</a>
+    <a class="nl" href="#gastos-comunidad">Gastos por comunidad</a>
+    <a class="nl" href="#guia-compra">Guía de compra</a>
+    <a class="nl" href="#faq">Preguntas frecuentes</a>
+    <a class="nl" href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>Calculadora de hipoteca en España</h1>
+    <p>Calcula tu cuota mensual, la TAE estimada, los intereses totales y todos los gastos de comprar una vivienda — o de construirla tú mismo como autopromotor — con los impuestos de tu comunidad autónoma.</p>
+    <div class="chips">
+      <span class="chip">Fija, variable y mixta</span>
+      <span class="chip">Modo autopromotor</span>
+      <span class="chip">ITP e IVA + AJD por comunidad</span>
+      <span class="chip">TAE estimada</span>
+      <span class="chip">Tabla de amortización completa</span>
+      <span class="chip">Sin registro</span>
+    </div>
+    <p class="updated">Tipos de ITP y AJD: tipos generales autonómicos, sin bonificaciones. Revísalos cada año, porque las comunidades pueden cambiarlos en sus leyes de presupuestos. Esta calculadora funciona en tu navegador: no se envía ni se guarda ningún dato.</p>
+  </div>
+</header>
+
+<div class="wrap" id="calculadora">
+  <div class="card" style="margin-bottom:20px">
+    <h2>¿Qué quieres calcular?</h2>
+    <p class="sub" style="margin-bottom:12px">Comprar una vivienda ya construida no tiene los mismos gastos ni la misma hipoteca que construirla en tu propio terreno. Elige tu caso:</p>
+    <div class="seg2" role="group" aria-label="Modo de cálculo">
+      <button type="button" id="modo-compra" aria-pressed="true">Comprar una vivienda</button>
+      <button type="button" id="modo-auto" aria-pressed="false">Autopromoción — construir mi casa</button>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- ============ FORM ============ -->
+    <div>
+      <section class="card" id="form-compra" aria-labelledby="h-vivienda">
+        <h2 id="h-vivienda"><span class="num">1</span>La vivienda y tu entrada</h2>
+        <p class="sub">El banco suele financiar hasta el 80&nbsp;% del precio en primera vivienda, así que necesitarás ahorrar la entrada más los gastos.</p>
+
+        <div class="field">
+          <label class="lab" for="precio">Precio de la vivienda</label>
+          <div class="inputrow">
+            <div class="inputbox"><input id="precio" type="number" inputmode="decimal" min="30000" max="2000000" step="1000" value="180000"><span class="unit">€</span></div>
+          </div>
+          <input id="precio-r" type="range" min="40000" max="600000" step="5000" value="180000" aria-label="Precio de la vivienda (control deslizante)">
+          <div class="range-ends"><span>40.000 €</span><span>600.000 €</span></div>
+        </div>
+
+        <div class="field">
+          <label class="lab" for="ahorro">Ahorro aportado (entrada) <span class="hint" id="ahorro-pct"></span></label>
+          <div class="inputrow">
+            <div class="inputbox"><input id="ahorro" type="number" inputmode="decimal" min="0" max="2000000" step="1000" value="36000"><span class="unit">€</span></div>
+          </div>
+          <input id="ahorro-r" type="range" min="0" max="200000" step="1000" value="36000" aria-label="Ahorro aportado (control deslizante)">
+          <div class="range-ends"><span>0 €</span><span>200.000 €</span></div>
+        </div>
+
+        <div class="derived" aria-live="polite">
+          Importe de la hipoteca: <strong class="mono" id="importe">—</strong>
+          <span class="note" id="ltv-note"></span>
+        </div>
+      </section>
+
+      <section class="card" id="form-auto" aria-labelledby="h-auto" hidden>
+        <h2 id="h-auto"><span class="num">1</span>Tu proyecto de autopromoción</h2>
+        <p class="sub">Como autopromotor compras el terreno y pagas la construcción por fases. El coste total del proyecto — no solo la obra — es lo que determina cuánto necesitas financiar.</p>
+
+        <div class="cols2">
+          <div class="field">
+            <label class="lab" for="auto-terreno">Precio del terreno / solar</label>
+            <div class="inputbox"><input id="auto-terreno" type="number" inputmode="decimal" min="0" step="1000" value="80000"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-vendedor">¿Quién vende el terreno?</label>
+            <select id="auto-vendedor">
+              <option value="particular" selected>Un particular (paga ITP)</option>
+              <option value="empresa">Una empresa (paga IVA 21 % + AJD)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-construccion">Presupuesto de construcción <span class="hint">contrata / PEM</span></label>
+            <div class="inputbox"><input id="auto-construccion" type="number" inputmode="decimal" min="0" step="1000" value="150000"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-ahorro">Ahorro que aportas tú</label>
+            <div class="inputbox"><input id="auto-ahorro" type="number" inputmode="decimal" min="0" step="1000" value="50000"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-licencias">Licencias y tasas <span class="hint">% sobre construcción</span></label>
+            <div class="inputbox"><input id="auto-licencias" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="4"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-proyecto">Proyecto y dirección de obra <span class="hint">arquitecto + aparejador, % s/ construcción</span></label>
+            <div class="inputbox"><input id="auto-proyecto" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="8"><span class="unit">%</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-fijos">Notaría, registro y otros gastos fijos</label>
+            <div class="inputbox"><input id="auto-fijos" type="number" inputmode="decimal" min="0" step="100" value="2500"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="comunidad-auto">Comunidad autónoma <span class="hint">fija el ITP y el AJD</span></label>
+            <select id="comunidad-auto"></select>
+          </div>
+          <div class="field">
+            <label class="lab" for="auto-carencia">Periodo de carencia <span class="hint">solo intereses mientras se construye</span></label>
+            <select id="auto-carencia">
+              <option value="0">Sin carencia</option>
+              <option value="12">12 meses</option>
+              <option value="18" selected>18 meses</option>
+              <option value="24">24 meses</option>
+            </select>
+          </div>
+        </div>
+        <p class="note">Los bancos de autopromotor suelen financiar hasta el 80&nbsp;% del coste total del proyecto (terreno + construcción + gastos) y exigen que el terreno ya sea tuyo o se compre con la primera disposición. Los porcentajes de licencias y proyecto son orientativos: pide el presupuesto cerrado a tu arquitecto.</p>
+
+        <div class="derived" aria-live="polite">
+          Coste total del proyecto: <strong class="mono" id="auto-total">—</strong><br>
+          Importe de la hipoteca autopromotor: <strong class="mono" id="auto-importe">—</strong>
+          <span class="note" id="auto-ltv"></span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-prestamo">
+        <h2 id="h-prestamo"><span class="num">2</span>El préstamo</h2>
+        <p class="sub">Elige el tipo de interés y el plazo. La cuota se calcula con el sistema de amortización francés, el habitual en España.</p>
+
+        <div class="field">
+          <span class="lab" id="lab-tipo">Tipo de hipoteca</span>
+          <div class="seg" role="group" aria-labelledby="lab-tipo">
+            <button type="button" id="tipo-fija" aria-pressed="true">Fija</button>
+            <button type="button" id="tipo-variable" aria-pressed="false">Variable</button>
+            <button type="button" id="tipo-mixta" aria-pressed="false">Mixta</button>
+          </div>
+        </div>
+
+        <div class="rate-fields" id="fields-fija">
+          <div class="field">
+            <label class="lab" for="tin-fija">Tipo de interés fijo (TIN)</label>
+            <div class="inputbox"><input id="tin-fija" type="number" inputmode="decimal" min="0" max="15" step="0.05" value="3.00"><span class="unit">% anual</span></div>
+          </div>
+        </div>
+
+        <div class="rate-fields" id="fields-variable" hidden>
+          <div class="cols2">
+            <div class="field">
+              <label class="lab" for="euribor">Euríbor</label>
+              <div class="inputbox"><input id="euribor" type="number" inputmode="decimal" min="-1" max="15" step="0.05" value="2.50"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="lab" for="diferencial">Diferencial del banco</label>
+              <div class="inputbox"><input id="diferencial" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="0.99"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <p class="note">El TIN variable es euríbor + diferencial y se revisa normalmente cada 6 o 12 meses. Esta simulación lo mantiene constante para poder comparar: tu cuota real subirá o bajará con el euríbor.</p>
+        </div>
+
+        <div class="rate-fields" id="fields-mixta" hidden>
+          <div class="cols2">
+            <div class="field">
+              <label class="lab" for="tin-mixta-fija">TIN fijo inicial</label>
+              <div class="inputbox"><input id="tin-mixta-fija" type="number" inputmode="decimal" min="0" max="15" step="0.05" value="2.60"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="lab" for="anios-fijos">Años a tipo fijo</label>
+              <div class="inputbox"><input id="anios-fijos" type="number" inputmode="numeric" min="1" max="25" step="1" value="5"><span class="unit">años</span></div>
+            </div>
+            <div class="field">
+              <label class="lab" for="euribor-m">Euríbor (después)</label>
+              <div class="inputbox"><input id="euribor-m" type="number" inputmode="decimal" min="-1" max="15" step="0.05" value="2.50"><span class="unit">%</span></div>
+            </div>
+            <div class="field">
+              <label class="lab" for="diferencial-m">Diferencial (después)</label>
+              <div class="inputbox"><input id="diferencial-m" type="number" inputmode="decimal" min="0" max="10" step="0.05" value="0.99"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <p class="note">Al terminar el tramo fijo, la cuota se recalcula con el capital pendiente, el plazo restante y el tipo variable resultante.</p>
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <label class="lab" for="plazo">Plazo <span class="hint">Máximo habitual: 30 años</span></label>
+          <div class="inputrow">
+            <div class="inputbox"><input id="plazo" type="number" inputmode="numeric" min="5" max="40" step="1" value="30"><span class="unit">años</span></div>
+          </div>
+          <input id="plazo-r" type="range" min="5" max="40" step="1" value="30" aria-label="Plazo en años (control deslizante)">
+          <div class="range-ends"><span>5 años</span><span>40 años</span></div>
+        </div>
+      </section>
+
+      <section class="card" id="gastos-compra-card" aria-labelledby="h-gastos">
+        <h2 id="h-gastos"><span class="num">3</span>Gastos de la compra</h2>
+        <p class="sub">Además de la entrada, al firmar pagarás impuestos y gastos. El impuesto grande depende de si la vivienda es de segunda mano u obra nueva, y de tu comunidad autónoma.</p>
+
+        <div class="cols2">
+          <div class="field">
+            <label class="lab" for="tipo-vivienda">Tipo de vivienda</label>
+            <select id="tipo-vivienda">
+              <option value="segunda" selected>Segunda mano (paga ITP)</option>
+              <option value="nueva">Obra nueva (paga IVA + AJD)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lab" for="comunidad">Comunidad autónoma</label>
+            <select id="comunidad"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lab" for="tipo-reducido">Tipo reducido o bonificación <span class="hint">opcional</span></label>
+          <div class="inputbox"><input id="tipo-reducido" type="number" inputmode="decimal" min="0" max="15" step="0.1" placeholder="Sin aplicar"><span class="unit">% — sustituye al tipo general del impuesto</span></div>
+          <p class="note">Muchas comunidades aplican tipos reducidos de ITP o AJD a menores de 35 años, familias numerosas, personas con discapacidad o vivienda protegida, con requisitos y límites de precio que cambian por comunidad. Si tu notaría o gestoría te confirma un tipo reducido, escríbelo aquí y la calculadora lo usará en lugar del tipo general. Consulta el detalle en la <a href="#gastos-comunidad">tabla por comunidades</a>.</p>
+        </div>
+
+        <table aria-label="Desglose de gastos de compraventa">
+          <tbody>
+            <tr><td id="impuesto-nombre">Impuesto de Transmisiones (ITP)</td><td class="mono" id="impuesto-valor">—</td></tr>
+            <tr id="row-ajd" hidden><td>Actos Jurídicos Documentados (AJD)</td><td class="mono" id="ajd-valor">—</td></tr>
+            <tr><td>Notaría <span class="note">(estimación editable)</span></td><td><input class="editable-cost mono" id="coste-notaria" type="number" min="0" step="50" value="900" aria-label="Coste de notaría en euros"> €</td></tr>
+            <tr><td>Registro de la Propiedad</td><td><input class="editable-cost mono" id="coste-registro" type="number" min="0" step="50" value="500" aria-label="Coste de registro en euros"> €</td></tr>
+            <tr><td>Gestoría</td><td><input class="editable-cost mono" id="coste-gestoria" type="number" min="0" step="50" value="400" aria-label="Coste de gestoría en euros"> €</td></tr>
+            <tr><td>Tasación de la vivienda</td><td><input class="editable-cost mono" id="coste-tasacion" type="number" min="0" step="25" value="350" aria-label="Coste de tasación en euros"> €</td></tr>
+            <tr class="total"><td>Total de gastos</td><td class="mono" id="gastos-total">—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout info">
+          <strong>Quién paga qué desde 2019</strong>
+          Hay dos escrituras distintas. En la de <strong>compraventa</strong>, los gastos (notaría, registro y gestoría) los asumes tú como comprador, y son los estimados arriba. En la escritura del <strong>préstamo</strong>, la Ley 5/2019 de Crédito Inmobiliario obliga al banco a pagar su notaría, su registro, su gestoría y el AJD del préstamo: de esa escritura tú solo pagas tu copia y la tasación. Por eso esta calculadora no te suma los gastos del préstamo.
+        </div>
+
+        <div class="callout warn" id="dinero-firma" role="status"></div>
+      </section>
+
+      <section class="card" id="gastos-auto-card" aria-labelledby="h-gastos-auto" hidden>
+        <h2 id="h-gastos-auto"><span class="num">3</span>Gastos e impuestos del autopromotor</h2>
+        <p class="sub">Construir tiene su propia fiscalidad: el terreno tributa al comprarlo, la construcción lleva IVA del 10&nbsp;% (como autopromotor lo soportas tú) y la declaración de obra nueva paga AJD sobre el valor de la construcción.</p>
+
+        <table aria-label="Desglose de gastos de autopromoción">
+          <tbody>
+            <tr><td id="auto-imp-terreno-nombre">Impuesto del terreno</td><td class="mono" id="auto-imp-terreno">—</td></tr>
+            <tr id="auto-row-ajd-terreno" hidden><td>AJD del terreno</td><td class="mono" id="auto-ajd-terreno">—</td></tr>
+            <tr><td>IVA de la construcción (10&nbsp;%)</td><td class="mono" id="auto-iva-const">—</td></tr>
+            <tr><td>AJD — declaración de obra nueva</td><td class="mono" id="auto-ajd-obra">—</td></tr>
+            <tr><td>Licencias y tasas municipales</td><td class="mono" id="auto-lic-valor">—</td></tr>
+            <tr><td>Proyecto y dirección de obra</td><td class="mono" id="auto-proy-valor">—</td></tr>
+            <tr><td>Notaría, registro y otros</td><td class="mono" id="auto-fijos-valor">—</td></tr>
+            <tr class="total"><td>Total de impuestos y gastos</td><td class="mono" id="auto-gastos-total">—</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Cómo te entrega el banco el dinero: por certificaciones</h3>
+        <p class="sub">La hipoteca autopromotor no se entrega de golpe. El banco libera el préstamo por fases, contra la certificación del arquitecto de que la obra avanza. Reparto habitual orientativo:</p>
+        <table class="plain" aria-label="Disposiciones por fases de la hipoteca autopromotor">
+          <thead><tr><th>Fase</th><th>% del préstamo</th><th>Importe</th></tr></thead>
+          <tbody id="auto-fases"></tbody>
+        </table>
+        <div class="callout warn" id="auto-carencia-box" role="status"></div>
+        <p class="note">Además necesitarás, según el caso: estudio geotécnico y topográfico, seguro decenal (obligatorio para vender en 10 años y exigido por muchos bancos), control técnico (OCT), alta de suministros y cédula de habitabilidad o licencia de primera ocupación. No están incluidos en el cálculo: reserva un colchón del 5–10&nbsp;% del presupuesto para desviaciones de obra.</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-ingresos">
+        <h2 id="h-ingresos"><span class="num">4</span>¿Puedes permitírtela?</h2>
+        <p class="sub">La regla que usan los bancos: la cuota (más tus otras deudas) no debería superar el 30–35&nbsp;% de tus ingresos netos mensuales.</p>
+        <div class="cols2">
+          <div class="field">
+            <label class="lab" for="ingresos">Ingresos netos del hogar / mes</label>
+            <div class="inputbox"><input id="ingresos" type="number" inputmode="decimal" min="0" step="50" value="2500"><span class="unit">€</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="otras-deudas">Otras deudas / mes <span class="hint">coche, préstamos…</span></label>
+            <div class="inputbox"><input id="otras-deudas" type="number" inputmode="decimal" min="0" step="25" value="0"><span class="unit">€</span></div>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><i id="meter-fill" style="width:0%"></i></div>
+        <div class="callout" id="afford-box" role="status"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-extra">
+        <h2 id="h-extra"><span class="num">5</span>Amortización anticipada</h2>
+        <p class="sub">Si cada mes pagas un poco más, reduces el plazo y te ahorras muchos intereses. Prueba cuánto.</p>
+        <div class="field">
+          <label class="lab" for="extra">Cantidad extra al mes</label>
+          <div class="inputrow">
+            <div class="inputbox"><input id="extra" type="number" inputmode="decimal" min="0" max="5000" step="25" value="0"><span class="unit">€</span></div>
+          </div>
+          <input id="extra-r" type="range" min="0" max="1000" step="25" value="0" aria-label="Cantidad extra al mes (control deslizante)">
+          <div class="range-ends"><span>0 €</span><span>1.000 €</span></div>
+        </div>
+        <div id="extra-result" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-tae">
+        <h2 id="h-tae"><span class="num">6</span>Comisiones, seguros y TAE estimada</h2>
+        <p class="sub">La cuota solo depende del TIN, pero el coste real incluye comisiones y productos vinculados. Con estos datos estimamos la TAE para que puedas comparar ofertas; la TAE oficial es la de la FEIN del banco.</p>
+        <div class="cols2">
+          <div class="field">
+            <label class="lab" for="com-apertura">Comisión de apertura</label>
+            <div class="inputbox"><input id="com-apertura" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0"><span class="unit">% del préstamo</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="seg-hogar">Seguro de hogar vinculado</label>
+            <div class="inputbox"><input id="seg-hogar" type="number" inputmode="decimal" min="0" step="25" value="0"><span class="unit">€ / año</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="seg-vida">Seguro de vida vinculado</label>
+            <div class="inputbox"><input id="seg-vida" type="number" inputmode="decimal" min="0" step="25" value="0"><span class="unit">€ / año</span></div>
+          </div>
+          <div class="field">
+            <label class="lab" for="otros-anuales">Otros gastos anuales <span class="hint">cuenta, tarjetas…</span></label>
+            <div class="inputbox"><input id="otros-anuales" type="number" inputmode="decimal" min="0" step="10" value="0"><span class="unit">€ / año</span></div>
+          </div>
+        </div>
+        <div class="derived" aria-live="polite" id="tae-box">
+          TAE estimada: <strong class="mono" id="tae-valor">—</strong>
+          <span class="note" id="tae-nota"></span>
+        </div>
+        <p class="note">Método: se calcula la tasa interna de retorno de los flujos del préstamo (importe recibido menos comisión de apertura y tasación, frente a cuotas más seguros y gastos anuales) y se anualiza. En hipotecas variables y mixtas la TAE legal se calcula suponiendo que el tipo variable no cambia, igual que en esta simulación.</p>
+      </section>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div class="sticky">
+      <section class="card result" aria-labelledby="h-resultado">
+        <h2 id="h-resultado">Tu cuota mensual</h2>
+        <p class="cuota-label" id="cuota-contexto">Hipoteca fija al 3,00 % a 30 años</p>
+        <p class="cuota mono"><span id="cuota">—</span> <small>€/mes</small></p>
+        <div class="rgrid">
+          <div class="rstat"><p class="k">Importe del préstamo</p><p class="v mono" id="r-importe">—</p></div>
+          <div class="rstat"><p class="k">TIN aplicado</p><p class="v mono" id="r-tin">—</p></div>
+          <div class="rstat"><p class="k">Intereses totales</p><p class="v mono" id="r-intereses">—</p></div>
+          <div class="rstat"><p class="k">Coste total del préstamo</p><p class="v mono" id="r-total">—</p></div>
+          <div class="rstat"><p class="k">TAE estimada</p><p class="v mono" id="r-tae">—</p></div>
+          <div class="rstat"><p class="k" id="r-extra-k">Dinero necesario al firmar</p><p class="v mono" id="r-firma">—</p></div>
+        </div>
+        <div class="donut-row">
+          <svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="Proporción entre capital e intereses del préstamo">
+            <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="13"/>
+            <circle id="donut-arc" cx="46" cy="46" r="38" fill="none" stroke="#f2b93b" stroke-width="13" stroke-linecap="butt" transform="rotate(-90 46 46)" stroke-dasharray="0 239"/>
+          </svg>
+          <ul>
+            <li><span class="dot" style="background:#f2b93b"></span>Capital: <strong class="mono" id="d-capital">—</strong></li>
+            <li><span class="dot" style="background:rgba(255,255,255,.35)"></span>Intereses: <strong class="mono" id="d-intereses">—</strong></li>
+          </ul>
+        </div>
+        <div class="exportrow">
+          <button type="button" class="btn" id="btn-descargar">Descargar resumen</button>
+          <button type="button" class="btn" id="btn-csv">Descargar tabla (CSV)</button>
+          <button type="button" class="btn" id="btn-copiar">Copiar resumen</button>
+        </div>
+        <p class="note" style="color:#cfe6ea;margin:14px 0 0" id="copy-status" aria-live="polite"></p>
+        <p class="note" style="color:#cfe6ea;margin:10px 0 0">Simulación orientativa con el TIN indicado. La cuota vinculante es la de la oferta del banco (FEIN), donde manda la TAE.</p>
+      </section>
+    </div>
+  </div>
+
+  <!-- ============ AMORTIZATION ============ -->
+  <section class="card" aria-labelledby="h-tabla">
+    <h2 id="h-tabla">Tabla de amortización</h2>
+    <p class="sub">Cómo se reparte cada cuota entre capital e intereses, y cuánto te quedará por pagar. Al principio pagas sobre todo intereses; con los años, casi todo es capital.</p>
+    <div class="chartbox">
+      <svg id="chart" width="100%" height="150" viewBox="0 0 720 150" preserveAspectRatio="none" role="img" aria-label="Gráfico anual de capital e intereses amortizados"></svg>
+      <div style="display:flex;justify-content:space-between" class="note"><span>Año 1</span><span id="chart-last">Año 30</span></div>
+      <div class="legend"><span><span class="dot" style="background:var(--brand)"></span>Capital amortizado por año</span><span><span class="dot" style="background:var(--accent)"></span>Intereses por año</span></div>
+    </div>
+    <div class="toggle" role="group" aria-label="Vista de la tabla">
+      <button type="button" id="vista-anual" aria-pressed="true">Por años</button>
+      <button type="button" id="vista-mensual" aria-pressed="false">Por meses</button>
+    </div>
+    <div class="tablewrap">
+      <table aria-label="Tabla de amortización">
+        <thead id="tabla-head"></thead>
+        <tbody id="tabla-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ GUIDE CARDS ============ -->
+  <div class="cols3" style="margin-bottom:20px">
+    <div class="mini">
+      <h3>Fija, variable o mixta</h3>
+      <p>Con la <strong>fija</strong>, la cuota no cambia nunca: pagas tranquilidad. Con la <strong>variable</strong>, la cuota se revisa con el euríbor: puede salir más barata o encarecerse. La <strong>mixta</strong> combina un tramo fijo inicial (5–10 años) con variable después.</p>
+    </div>
+    <div class="mini">
+      <h3>TIN y TAE no son lo mismo</h3>
+      <p>El <strong>TIN</strong> es el interés puro del préstamo y es el que determina tu cuota. La <strong>TAE</strong> suma además comisiones, seguros y gastos, y es la cifra que debes comparar entre bancos porque refleja el coste real. Arriba puedes estimarla con tus propios datos.</p>
+    </div>
+    <div class="mini">
+      <h3>Cuánto necesitas ahorrar</h3>
+      <p>Como orientación: el 20&nbsp;% del precio como entrada (si el banco financia el 80&nbsp;%) más alrededor de un 10&nbsp;% en impuestos y gastos. Para una vivienda de 180.000&nbsp;€, unos 54.000&nbsp;€ en total.</p>
+    </div>
+  </div>
+
+  <!-- ============ CUOTAS POR IMPORTE ============ -->
+  <section aria-labelledby="h-importes">
+    <h2 class="section-h" id="cuotas-importe">Cuánto se paga de hipoteca según el importe</h2>
+    <p class="section-sub" id="h-importes">La pregunta más buscada: «¿cuánto pago al mes por una hipoteca de X euros?». Estas son las cuotas exactas con el sistema francés para los importes más habituales. Si tu caso no está en la tabla, calcúlalo arriba con tu tipo y tu plazo.</p>
+    <div class="card">
+      <table class="plain" aria-label="Cuota mensual según importe del préstamo">
+        <thead><tr><th>Préstamo</th><th>Al 2,50 % · 30 años</th><th>Al 3,00 % · 30 años</th><th>Al 3,00 % · 25 años</th><th>Al 3,50 % · 30 años</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">80.000 €</td><td class="mono">316,10 €</td><td class="mono">337,28 €</td><td class="mono">379,37 €</td><td class="mono">359,24 €</td></tr>
+          <tr><td class="mono">100.000 €</td><td class="mono">395,12 €</td><td class="mono">421,60 €</td><td class="mono">474,21 €</td><td class="mono">449,04 €</td></tr>
+          <tr><td class="mono">120.000 €</td><td class="mono">474,15 €</td><td class="mono">505,92 €</td><td class="mono">569,05 €</td><td class="mono">538,85 €</td></tr>
+          <tr><td class="mono">150.000 €</td><td class="mono">592,68 €</td><td class="mono">632,41 €</td><td class="mono">711,32 €</td><td class="mono">673,57 €</td></tr>
+          <tr><td class="mono">180.000 €</td><td class="mono">711,22 €</td><td class="mono">758,89 €</td><td class="mono">853,58 €</td><td class="mono">808,28 €</td></tr>
+          <tr><td class="mono">200.000 €</td><td class="mono">790,24 €</td><td class="mono">843,21 €</td><td class="mono">948,42 €</td><td class="mono">898,09 €</td></tr>
+          <tr><td class="mono">250.000 €</td><td class="mono">987,80 €</td><td class="mono">1.054,01 €</td><td class="mono">1.185,53 €</td><td class="mono">1.122,61 €</td></tr>
+          <tr><td class="mono">300.000 €</td><td class="mono">1.185,36 €</td><td class="mono">1.264,81 €</td><td class="mono">1.422,63 €</td><td class="mono">1.347,13 €</td></tr>
+          <tr><td class="mono">350.000 €</td><td class="mono">1.382,92 €</td><td class="mono">1.475,61 €</td><td class="mono">1.659,74 €</td><td class="mono">1.571,66 €</td></tr>
+        </tbody>
+      </table>
+      <h3>Y según el precio de la vivienda (con el 20&nbsp;% de entrada)</h3>
+      <table class="plain" aria-label="Cuota según precio de vivienda con entrada del 20 por ciento">
+        <thead><tr><th>Precio</th><th>Entrada (20 %)</th><th>Préstamo</th><th>Cuota al 3,00 % · 30 años</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">150.000 €</td><td class="mono">30.000 €</td><td class="mono">120.000 €</td><td class="mono">505,92 €</td></tr>
+          <tr><td class="mono">180.000 €</td><td class="mono">36.000 €</td><td class="mono">144.000 €</td><td class="mono">607,11 €</td></tr>
+          <tr><td class="mono">200.000 €</td><td class="mono">40.000 €</td><td class="mono">160.000 €</td><td class="mono">674,57 €</td></tr>
+          <tr><td class="mono">250.000 €</td><td class="mono">50.000 €</td><td class="mono">200.000 €</td><td class="mono">843,21 €</td></tr>
+          <tr><td class="mono">300.000 €</td><td class="mono">60.000 €</td><td class="mono">240.000 €</td><td class="mono">1.011,85 €</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Cuotas sin seguros ni comisiones, calculadas con TIN constante. Recuerda que a la entrada hay que sumar los gastos de compra (en torno a otro 10&nbsp;% del precio). Con un sueldo neto de 1.800&nbsp;€ al mes y la regla del 35&nbsp;%, la cuota máxima razonable sería de unos 630&nbsp;€, es decir, un préstamo de unos 150.000&nbsp;€ al 3&nbsp;% a 30 años.</p>
+    </div>
+  </section>
+
+  <!-- ============ GASTOS POR COMUNIDAD ============ -->
+  <section aria-labelledby="h-comunidades">
+    <h2 class="section-h" id="gastos-comunidad">Impuestos al comprar vivienda: ITP y AJD por comunidad autónoma</h2>
+    <p class="section-sub" id="h-comunidades">Tipos generales vigentes para la compra de vivienda habitual. Son los que usa la calculadora. Cada comunidad puede aprobar tipos reducidos con requisitos: revísalos antes de firmar.</p>
+    <div class="card">
+      <table class="plain" aria-label="Tipos de ITP y AJD por comunidad autónoma">
+        <thead><tr><th>Comunidad autónoma</th><th>ITP (2ª mano)</th><th>AJD (obra nueva)</th></tr></thead>
+        <tbody>
+          <tr><td>Andalucía</td><td class="mono">7 %</td><td class="mono">1,2 %</td></tr>
+          <tr><td>Aragón</td><td class="mono">8 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Asturias</td><td class="mono">8 %</td><td class="mono">1,2 %</td></tr>
+          <tr><td>Illes Balears</td><td class="mono">8 %</td><td class="mono">1,2 %</td></tr>
+          <tr><td>Canarias</td><td class="mono">6,5 %</td><td class="mono">0,75 %</td></tr>
+          <tr><td>Cantabria</td><td class="mono">9 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Castilla-La Mancha</td><td class="mono">9 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Castilla y León</td><td class="mono">8 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Cataluña</td><td class="mono">10 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Ceuta</td><td class="mono">6 %</td><td class="mono">0,5 %</td></tr>
+          <tr><td>Extremadura</td><td class="mono">8 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Galicia</td><td class="mono">8 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Comunidad de Madrid</td><td class="mono">6 %</td><td class="mono">0,75 %</td></tr>
+          <tr><td>Melilla</td><td class="mono">6 %</td><td class="mono">0,5 %</td></tr>
+          <tr><td>Región de Murcia</td><td class="mono">8 %</td><td class="mono">1,5 %</td></tr>
+          <tr><td>Navarra</td><td class="mono">6 %</td><td class="mono">0,5 %</td></tr>
+          <tr><td>País Vasco</td><td class="mono">4 %</td><td class="mono">0,5 %</td></tr>
+          <tr><td>La Rioja</td><td class="mono">7 %</td><td class="mono">1,0 %</td></tr>
+          <tr><td>Comunidad Valenciana</td><td class="mono">10 %</td><td class="mono">1,5 %</td></tr>
+        </tbody>
+      </table>
+      <h3>Bonificaciones y tipos reducidos habituales</h3>
+      <p>Sin prometer cifras que cambian cada año, los perfiles que más comunidades bonifican son: <strong>jóvenes</strong> (normalmente menores de 35 años que compran su primera vivienda habitual, a veces con límite de precio o de renta), <strong>familias numerosas</strong>, <strong>personas con discapacidad</strong> reconocida, <strong>vivienda de protección oficial</strong> y, en algunas comunidades, la compra en <strong>municipios pequeños o en riesgo de despoblación</strong>. La bonificación puede ser un tipo reducido, una deducción en cuota o ambas. Como los requisitos son autonómicos y se revisan en cada ley de presupuestos, la forma segura de aplicarla aquí es pedir a tu gestoría o notaría el tipo que te corresponde y escribirlo en el campo «Tipo reducido» de la calculadora.</p>
+      <h3>Ejemplo real de diferencia</h3>
+      <p>Comprar una vivienda de segunda mano de 180.000&nbsp;€ paga de ITP 7.200&nbsp;€ en el País Vasco (4&nbsp;%), 10.800&nbsp;€ en Madrid (6&nbsp;%) y 18.000&nbsp;€ en Cataluña o la Comunidad Valenciana (10&nbsp;%). Son 10.800&nbsp;€ de diferencia por el mismo piso: por eso la comunidad autónoma es un dato clave de la simulación.</p>
+    </div>
+  </section>
+
+  <!-- ============ GUIA COMPRA ============ -->
+  <section aria-labelledby="h-guia">
+    <h2 class="section-h" id="guia-compra">Cómo pedir una hipoteca, paso a paso</h2>
+    <p class="section-sub" id="h-guia">El proceso completo, desde que miras pisos hasta que te entregan las llaves. Contarlo bien evita la mayoría de errores caros.</p>
+    <div class="card">
+      <ol class="steps">
+        <li><strong>Calcula tu presupuesto real.</strong> Suma tus ahorros y réstales el colchón de emergencia. La vivienda que puedes comprar es: ahorros ÷ 0,30 aproximadamente (20&nbsp;% de entrada + ~10&nbsp;% de gastos), siempre que la cuota resultante no supere el 30–35&nbsp;% de tus ingresos netos.</li>
+        <li><strong>Pide una preaprobación.</strong> Antes de enamorarte de un piso, lleva a 2–3 bancos tu documentación (DNI, últimas nóminas, vida laboral, declaración de la renta, extractos) y pide que estudien tu perfil. Sabrás tu importe máximo real.</li>
+        <li><strong>Reserva y firma el contrato de arras.</strong> Normalmente entregas el 10&nbsp;% del precio. Si te echas atrás, lo pierdes; si se echa atrás el vendedor, te devuelve el doble. Revisa que el contrato incluya plazo para firmar y condición de obtención de la hipoteca.</li>
+        <li><strong>Compara ofertas con la FEIN.</strong> La Ficha Europea de Información Normalizada es la oferta vinculante del banco durante al menos 10 días: ahí están TIN, TAE, comisiones y productos vinculados. Compara la TAE y el coste total, no solo la cuota.</li>
+        <li><strong>Tasación.</strong> Una tasadora homologada por el Banco de España valora la vivienda (300–500&nbsp;€ orientativos). El banco financia sobre el menor entre precio y tasación: si tasa por debajo, necesitarás más entrada.</li>
+        <li><strong>Acta notarial previa.</strong> La ley te obliga a acudir al notario, gratis, al menos un día antes de firmar, para que compruebe que entiendes el préstamo. Sin ese acta no hay firma.</li>
+        <li><strong>Firma de las dos escrituras.</strong> Compraventa y préstamo el mismo día. Ese día necesitas tener en la cuenta la entrada, los gastos y los impuestos: es el importe que te muestra esta calculadora.</li>
+        <li><strong>Inscripción y gestoría.</strong> La gestoría liquida los impuestos (ITP o IVA + AJD) e inscribe las escrituras en el Registro. En unas semanas recibirás las copias y la factura final con la liquidación de fondos.</li>
+      </ol>
+      <h3>Errores que más dinero cuestan</h3>
+      <ul class="check">
+        <li>Firmar arras sin tener la financiación preaprobada y perder la señal si el banco dice que no.</li>
+        <li>Mirar solo la cuota y no los intereses totales: alargar el plazo de 25 a 30 años baja la cuota, pero puede añadir decenas de miles de euros de intereses.</li>
+        <li>Aceptar productos vinculados (seguros, alarmas, planes) sin calcular cuánto suben la TAE real frente a la bonificación del TIN.</li>
+        <li>No dejar colchón tras la firma: mudanza, muebles, averías y la primera revisión de una variable llegan enseguida.</li>
+        <li>En autopromoción, empezar con un presupuesto de obra sin colchón del 5–10&nbsp;% para desviaciones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ GUIA AUTOPROMOTOR ============ -->
+  <section aria-labelledby="h-guia-auto">
+    <h2 class="section-h" id="autopromotor">Hipoteca autopromotor: construir tu propia casa</h2>
+    <p class="section-sub" id="h-guia-auto">La autopromoción puede salir entre un 10&nbsp;% y un 30&nbsp;% más barata que comprar la misma casa a un promotor, pero tú asumes su papel: el riesgo de plazos y desviaciones es tuyo. Esto es lo que exige el banco y lo que debes tener claro antes de empezar.</p>
+    <div class="card">
+      <h3>Requisitos que suele pedir el banco</h3>
+      <ul class="check">
+        <li>Terreno urbano o urbanizable, inscrito a tu nombre en el Registro de la Propiedad (o comprado con la primera disposición del préstamo).</li>
+        <li>Proyecto de ejecución visado por el Colegio de Arquitectos y licencia municipal de obras concedida.</li>
+        <li>Presupuesto de contrata cerrado con una constructora (o por partidas, si vas a contratar por oficios).</li>
+        <li>Aportación propia: lo habitual es que el banco financie hasta el 80&nbsp;% del coste total del proyecto, así que el terreno suele pagarse en buena parte con ahorros.</li>
+        <li>Seguro de daños o decenal y, en muchos casos, organismo de control técnico (OCT) si vas a vender en los 10 años siguientes.</li>
+      </ul>
+      <h3>Cómo funciona el dinero durante la obra</h3>
+      <p>El préstamo se dispone por fases contra <strong>certificaciones de obra</strong> firmadas por tu arquitecto: un reparto habitual es 20&nbsp;% a la firma, y el resto en certificaciones de estructura, cerramientos e instalaciones, reteniendo un 10&nbsp;% hasta el final de obra. Durante la construcción pagas solo intereses de lo dispuesto si tienes <strong>carencia</strong> (12–24 meses es lo frecuente): por ejemplo, con 220.000&nbsp;€ dispuestos al 3&nbsp;%, la cuota de carencia sería de 550&nbsp;€ al mes. Cuando el notario levanta el acta de final de obra y obtienes la licencia de primera ocupación, el préstamo pasa a amortizarse como una hipoteca normal.</p>
+      <h3>Los impuestos del autopromotor, sin sorpresas</h3>
+      <p>Si compras el terreno a un particular pagas ITP; si lo vende una empresa, IVA del 21&nbsp;% más AJD. La construcción tributa con IVA del 10&nbsp;% porque la vivienda es para uso propio, y ese IVA lo soportas tú como consumidor final: no te lo puedes deducir. La escritura de declaración de obra nueva paga AJD sobre el valor de la construcción según tu comunidad. Todo ello está incluido en el modo autopromotor de la calculadora.</p>
+      <h3>Antes de firmar nada, comprueba</h3>
+      <ul class="check">
+        <li>Que la parcela es edificable y su normativa (superficie máxima, alturas, retranqueos) admite la casa que quieres: pide una cédula urbanística en el ayuntamiento.</li>
+        <li>Estudio geotécnico: la cimentación es la partida que más se desvía; un mal terreno puede encarecer la obra miles de euros.</li>
+        <li>Contrato de obra con precio cerrado, penalizaciones por retraso y calendario de certificaciones firmado por ambas partes.</li>
+        <li>Alta de suministros (agua, luz, saneamiento): en parcelas sin acometidas pueden ser varios miles de euros no incluidos en el presupuesto de obra.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EURIBOR ============ -->
+  <section aria-labelledby="h-euribor">
+    <h2 class="section-h" id="euribor-guia">Euríbor e hipotecas variables: qué pasa cuando sube o baja</h2>
+    <p class="section-sub" id="h-euribor">En una hipoteca variable, tu cuota se recalcula en cada revisión (semestral o anual) con el euríbor publicado más tu diferencial. Esta tabla muestra el efecto sobre un capital pendiente de 150.000&nbsp;€ a 25 años con un diferencial del 0,99&nbsp;%:</p>
+    <div class="card">
+      <table class="plain" aria-label="Efecto del euríbor en la cuota de una hipoteca variable">
+        <thead><tr><th>Euríbor</th><th>TIN resultante</th><th>Cuota mensual</th><th>Diferencia al mes</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">0,50 %</td><td class="mono">1,49 %</td><td class="mono">599,20 €</td><td class="mono">−150,93 €</td></tr>
+          <tr><td class="mono">1,50 %</td><td class="mono">2,49 %</td><td class="mono">672,17 €</td><td class="mono">−77,96 €</td></tr>
+          <tr><td class="mono">2,50 %</td><td class="mono">3,49 %</td><td class="mono">750,13 €</td><td class="mono">—</td></tr>
+          <tr><td class="mono">3,50 %</td><td class="mono">4,49 %</td><td class="mono">832,90 €</td><td class="mono">+82,77 €</td></tr>
+          <tr><td class="mono">4,50 %</td><td class="mono">5,49 %</td><td class="mono">920,24 €</td><td class="mono">+170,11 €</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Cálculo orientativo con el capital y el plazo restantes constantes. La lección práctica: antes de firmar una variable, comprueba que podrías pagar la cuota con un euríbor 2 puntos más alto que el actual. Si no, una fija o una mixta con un tramo fijo largo te dará más seguridad.</p>
+      <h3>¿Y si ya tengo la hipoteca? Subrogación y novación</h3>
+      <p>Si otro banco te ofrece mejores condiciones, puedes <strong>subrogar</strong> el préstamo (cambiar de banco) o <strong>novar</strong> con el tuyo (renegociar tipo, plazo o importe). Por ley, la comisión por amortización anticipada — que es lo que en la práctica pagas al cambiar — está limitada en variables a un 0,25&nbsp;% los primeros 3 años o 0,15&nbsp;% los primeros 5, y en fijas a un 2&nbsp;% los primeros 10 años y 1,5&nbsp;% después, sin poder superar nunca los intereses que el banco deja de ganar. Compara el ahorro en intereses con los gastos del cambio (nueva tasación y, en su caso, gestoría) usando la tabla de amortización de arriba.</p>
+    </div>
+  </section>
+
+  <!-- ============ GLOSARIO ============ -->
+  <section aria-labelledby="h-glosario">
+    <h2 class="section-h" id="h-glosario">Glosario hipotecario en lenguaje claro</h2>
+    <div class="cols3">
+      <div class="mini"><h3>TIN</h3><p>Tipo de Interés Nominal: el interés puro del préstamo, sin gastos. Es el que fija tu cuota mensual.</p></div>
+      <div class="mini"><h3>TAE</h3><p>Tasa Anual Equivalente: TIN más comisiones, seguros y gastos, en un solo número. Es la cifra para comparar bancos.</p></div>
+      <div class="mini"><h3>Euríbor</h3><p>Índice al que se referencian las hipotecas variables en España. Se publica a diario y tu banco usa la media mensual de tu mes de revisión.</p></div>
+      <div class="mini"><h3>FEIN y FiAE</h3><p>Documentos que el banco debe entregarte antes de firmar: la FEIN recoge la oferta vinculante y la FiAE, las advertencias (cláusulas, riesgos, ejemplos de cuotas).</p></div>
+      <div class="mini"><h3>LTV</h3><p><em>Loan to value</em>: porcentaje del valor de la vivienda que te presta el banco. Por encima del 80&nbsp;% es difícil y más caro conseguir financiación.</p></div>
+      <div class="mini"><h3>Carencia</h3><p>Periodo en el que solo pagas intereses y no reduces capital. Habitual en autopromoción mientras dura la obra; encarece el total, pero da aire durante la construcción.</p></div>
+      <div class="mini"><h3>Certificación de obra</h3><p>Documento del arquitecto que acredita qué porcentaje de la obra está ejecutado. El banco libera cada disposición de la hipoteca autopromotor contra estas certificaciones.</p></div>
+      <div class="mini"><h3>Sistema francés</h3><p>El método de amortización usado en España: cuota constante en la que al principio pesan los intereses y al final, el capital.</p></div>
+      <div class="mini"><h3>AJD e ITP</h3><p>Los dos impuestos autonómicos de la compra: ITP para segunda mano y AJD para obra nueva (junto al IVA) y para la declaración de obra nueva del autopromotor.</p></div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section aria-labelledby="h-faq" id="faq">
+    <h2 class="section-h" id="h-faq">Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Cómo se calcula la cuota mensual de una hipoteca?</summary>
+      <p>En España se usa el sistema francés: la cuota es constante y se calcula con la fórmula cuota = capital × i ÷ (1 − (1 + i)<sup>−n</sup>), donde i es el tipo mensual (TIN anual ÷ 12) y n el número de meses. Cada mes, una parte paga intereses sobre el capital pendiente y el resto reduce la deuda.</p>
+    </details>
+    <details>
+      <summary>¿Qué impuestos pago al comprar una vivienda?</summary>
+      <p>Si es de segunda mano, el ITP (Impuesto de Transmisiones Patrimoniales), que fija cada comunidad autónoma: entre el 4&nbsp;% del País Vasco y el 10&nbsp;% de Cataluña o la Comunidad Valenciana. Si es obra nueva, pagas el IVA del 10&nbsp;% más el AJD, también autonómico (entre el 0,5&nbsp;% y el 1,5&nbsp;%). Pueden existir tipos reducidos, por ejemplo para menores de 35 años o familias numerosas.</p>
+    </details>
+    <details>
+      <summary>¿Qué gastos cobra el banco y cuáles pago yo?</summary>
+      <p>Desde la Ley de Crédito Inmobiliario de 2019, el banco paga la notaría, el registro y la gestoría de la escritura del préstamo, y también el AJD del préstamo. Tú pagas la tasación, tu copia de la escritura y los gastos de la compraventa. Esta calculadora estima el conjunto de gastos de la operación para que sepas cuánto dinero necesitas al firmar.</p>
+    </details>
+    <details>
+      <summary>¿Qué es una hipoteca autopromotor y en qué se diferencia?</summary>
+      <p>Es el préstamo para construir tu propia vivienda en un terreno tuyo. A diferencia de la hipoteca de compra, el banco no entrega todo el dinero a la firma: lo libera por fases contra certificaciones de obra del arquitecto, y suele conceder una carencia de 12–24 meses en la que solo pagas intereses. La fiscalidad también cambia: la construcción lleva IVA del 10&nbsp;% y la declaración de obra nueva paga AJD. Tienes el cálculo completo en el modo autopromotor de esta misma página.</p>
+    </details>
+    <details>
+      <summary>¿Qué diferencia hay entre el TIN y la TAE?</summary>
+      <p>El TIN es el interés puro y determina la cuota. La TAE añade comisiones, seguros vinculados y otros gastos, y por eso dos hipotecas con el mismo TIN pueden costar muy distinto. En el apartado 6 de la calculadora puedes estimar la TAE de tu caso con la comisión de apertura y los seguros que te ofrezcan.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto sueldo necesito para una hipoteca de 150.000 €?</summary>
+      <p>Al 3&nbsp;% a 30 años, la cuota de 150.000&nbsp;€ es de 632,41&nbsp;€ al mes. Con la regla del 35&nbsp;% que aplican los bancos, necesitarías unos ingresos netos del hogar de al menos 1.807&nbsp;€ mensuales, sin contar otras deudas. Si tienes un préstamo de coche de 200&nbsp;€, la cifra sube a unos 2.378&nbsp;€.</p>
+    </details>
+    <details>
+      <summary>¿Merece la pena amortizar anticipadamente?</summary>
+      <p>Cuanto antes amortices, más intereses ahorras, porque los intereses se calculan sobre el capital pendiente y al principio es cuando más debes. En hipotecas variables y mixtas la comisión por amortización anticipada está limitada por ley (0,25&nbsp;% o 0,15&nbsp;% según el momento); en las fijas puede llegar al 2&nbsp;% los primeros 10 años. Usa el simulador de arriba para ver tu ahorro concreto.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa con mi cuota variable si sube el euríbor?</summary>
+      <p>En cada revisión (cada 6 o 12 meses) el banco recalcula tu cuota con el nuevo euríbor más tu diferencial, sobre el capital pendiente y el plazo que te queda. En la tabla de esta página verás que, con 150.000&nbsp;€ pendientes a 25 años, cada punto de euríbor mueve la cuota unos 75–85&nbsp;€ al mes.</p>
+    </details>
+    <details>
+      <summary>¿Hasta qué edad y plazo puedo pedir una hipoteca?</summary>
+      <p>Lo habitual es un plazo máximo de 30 años y que el préstamo termine antes de que el titular cumpla 75 años. Plazos más largos bajan la cuota mensual, pero disparan los intereses totales: en esta misma calculadora puedes ver cómo cambia el coste total al mover el plazo.</p>
+    </details>
+    <details>
+      <summary>¿La calculadora guarda o envía mis datos?</summary>
+      <p>No. Todo el cálculo se hace en tu propio navegador y no se envía ni se almacena ninguna cifra. Puedes comprobarlo usando la página sin conexión una vez cargada. Más detalle en la política de privacidad de esta misma página.</p>
+    </details>
+  </section>
+
+  <!-- ============ LEGAL ============ -->
+  <section aria-labelledby="h-legal">
+    <h2 class="section-h" id="legal">Información legal</h2>
+    <p class="section-sub">Los textos que toda web que quiera monetizar con publicidad necesita tener publicados. Antes de subir la web, sustituye los campos marcados en amarillo por los datos reales del titular.</p>
+
+    <div class="card" id="aviso-legal">
+      <h2>Aviso legal</h2>
+      <p><strong>Titular del sitio web:</strong> <span class="placeholder">Nombre y apellidos o razón social</span>, con NIF <span class="placeholder">NIF</span> y domicilio en <span class="placeholder">Dirección completa</span>. Correo de contacto: <span class="placeholder">correo@hipotecalmes.es</span>. Sitio web: hipotecalmes.es.</p>
+      <p><strong>Objeto.</strong> Este sitio ofrece una calculadora de hipotecas y contenido informativo sobre financiación de vivienda en España. Las simulaciones son orientativas, no constituyen una oferta vinculante ni asesoramiento financiero, y no sustituyen a la Ficha Europea de Información Normalizada (FEIN) que la entidad financiera está obligada a entregar antes de la contratación, conforme a la Ley 5/2019, de 15 de marzo, reguladora de los contratos de crédito inmobiliario.</p>
+      <p><strong>Condiciones de uso.</strong> El acceso al sitio es gratuito. El usuario se compromete a hacer un uso lícito de los contenidos. El titular puede modificar el contenido sin previo aviso y no garantiza la ausencia de errores en los tipos impositivos o de interés mostrados, que deben verificarse siempre en la fuente oficial correspondiente (normativa autonómica vigente y oferta de la entidad financiera).</p>
+      <p><strong>Propiedad intelectual.</strong> Los textos y el diseño de este sitio pertenecen a su titular o se usan con licencia. No se permite su reproducción total o parcial con fines comerciales sin autorización expresa.</p>
+      <p><strong>Enlaces externos.</strong> Cuando este sitio enlace a páginas de terceros, el titular no se responsabiliza de sus contenidos ni de sus políticas de privacidad.</p>
+      <p><strong>Legislación aplicable.</strong> Este aviso se rige por la legislación española, en particular la Ley 34/2002 de Servicios de la Sociedad de la Información (LSSI-CE).</p>
+    </div>
+
+    <div class="card" id="privacidad">
+      <h2>Política de privacidad</h2>
+      <p><strong>Responsable del tratamiento:</strong> <span class="placeholder">Nombre y apellidos o razón social</span> — <span class="placeholder">correo@hipotecalmes.es</span>.</p>
+      <p><strong>Datos que recoge esta web.</strong> La calculadora funciona íntegramente en el navegador del usuario: las cifras que introduce (precios, ingresos, tipos de interés) no se envían a ningún servidor, no se almacenan y desaparecen al cerrar la página. Este sitio no tiene registro de usuarios ni formularios que recojan datos personales.</p>
+      <p><strong>Correo electrónico.</strong> Si nos escribes a la dirección de contacto, trataremos tu correo y el contenido del mensaje únicamente para responder a tu consulta, con la base jurídica de tu consentimiento, y no lo cederemos a terceros. Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a la misma dirección, y reclamar ante la Agencia Española de Protección de Datos si consideras que no hemos atendido tus derechos.</p>
+      <p><strong>Publicidad.</strong> Cuando este sitio muestre publicidad de terceros (por ejemplo, Google AdSense), esos proveedores podrán recoger datos mediante cookies conforme a lo descrito en la política de cookies. En el Espacio Económico Europeo, la publicidad personalizada solo se mostrará tras recabar el consentimiento del usuario mediante la plataforma de gestión de consentimiento correspondiente.</p>
+    </div>
+
+    <div class="card" id="cookies">
+      <h2>Política de cookies</h2>
+      <p><strong>Qué son las cookies.</strong> Son pequeños archivos que un sitio web guarda en tu navegador para funcionar o para medir y financiar el servicio.</p>
+      <p><strong>Cookies de esta web.</strong> En su versión actual, este sitio no instala cookies propias ni de analítica: la calculadora no necesita ninguna para funcionar.</p>
+      <p><strong>Cookies de terceros (publicidad).</strong> Si se activa publicidad de Google AdSense, Google y sus socios podrán instalar cookies para mostrar anuncios, limitar su repetición y medir su rendimiento. En el Espacio Económico Europeo esos anuncios solo se personalizarán si aceptas el aviso de consentimiento que se mostrará al entrar. Puedes retirar el consentimiento en cualquier momento borrando las cookies de tu navegador o desde la configuración de anuncios de Google.</p>
+      <p><strong>Cómo desactivarlas.</strong> Todos los navegadores permiten bloquear o eliminar cookies desde sus ajustes de privacidad. Ten en cuenta que bloquear las cookies de terceros no afecta al funcionamiento de la calculadora.</p>
+    </div>
+
+    <div class="card" id="contacto">
+      <h2>Contacto</h2>
+      <p>Para dudas sobre el funcionamiento de la calculadora, errores en los tipos impositivos de tu comunidad o cualquier cuestión sobre este sitio, escribe a <span class="placeholder">correo@hipotecalmes.es</span>.</p>
+      <p>Ten en cuenta que no somos una entidad financiera ni intermediarios de crédito: no podemos ofrecerte una hipoteca ni asesoramiento personalizado. Para una oferta vinculante, acude a una entidad bancaria o a un intermediario de crédito inmobiliario inscrito en el registro del Banco de España.</p>
+    </div>
+  </section>
+
+  <!-- ============ GIT PACK ============ -->
+  <section aria-labelledby="h-git">
+    <h2 class="section-h" id="h-git">Archivos para subir a Git junto a esta página</h2>
+    <p class="section-sub">La web es un único <span class="mono">index.html</span> sin dependencias de servidor. Para desplegarla en IONOS con el dominio hipotecalmes.es, sube estos tres archivos a la raíz del repositorio. Los dos siguientes se copian tal cual:</p>
+    <div class="card">
+      <h3>robots.txt</h3>
+      <pre class="code" id="robots-txt">User-agent: *
+Allow: /
+
+Sitemap: https://hipotecalmes.es/sitemap.xml</pre>
+      <button type="button" class="btn ghost" data-copy="robots-txt">Copiar robots.txt</button>
+      <h3 style="margin-top:26px">sitemap.xml</h3>
+      <pre class="code" id="sitemap-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://hipotecalmes.es/&lt;/loc&gt;
+    &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+    &lt;priority&gt;1.0&lt;/priority&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</pre>
+      <button type="button" class="btn ghost" data-copy="sitemap-xml">Copiar sitemap.xml</button>
+      <h3 style="margin-top:26px">Lista de comprobación antes de publicar</h3>
+      <ul class="check">
+        <li>Sustituir los campos amarillos de los textos legales (titular, NIF, domicilio y correo) por los datos reales.</li>
+        <li>Registrar el dominio hipotecalmes.es y apuntar el DNS en Cloudflare hacia el hosting de IONOS, con HTTPS activo.</li>
+        <li>Subir index.html, robots.txt y sitemap.xml a la raíz del repositorio y desplegar.</li>
+        <li>Dar de alta la web en Google Search Console y enviar el sitemap.</li>
+        <li>Solicitar Google AdSense solo cuando la web esté publicada con estos textos legales completos, y activar entonces la plataforma de consentimiento de cookies (CMP) que exige Google en el EEE.</li>
+        <li>Revisar los tipos de ITP y AJD al inicio de cada año: algunas comunidades los cambian en sus leyes de presupuestos.</li>
+      </ul>
+      <p class="note" id="git-copy-status" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <nav aria-label="Enlaces legales">
+    <a href="#aviso-legal">Aviso legal</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#cookies">Cookies</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#calculadora">Calculadora</a>
+  </nav>
+  Calculadora orientativa. Los tipos de ITP y AJD son los tipos generales vigentes en cada comunidad autónoma, sin bonificaciones ni tipos reducidos, y los gastos de notaría, registro y gestoría son estimaciones que varían según el precio y la notaría. Antes de firmar, revisa siempre la FEIN y la FiAE que el banco está obligado a entregarte. Fuentes de referencia: Ley 5/2019 de contratos de crédito inmobiliario, normativa tributaria autonómica y metodología de cálculo del Banco de España.
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0});
+  var fmt2 = new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",minimumFractionDigits:2,maximumFractionDigits:2});
+  var fmtPct = function(v){ return v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2}) + " %"; };
+
+  var COMUNIDADES = [
+    ["Andalucía",7,1.2],["Aragón",8,1.5],["Asturias",8,1.2],["Illes Balears",8,1.2],
+    ["Canarias",6.5,0.75],["Cantabria",9,1.5],["Castilla-La Mancha",9,1.5],["Castilla y León",8,1.5],
+    ["Cataluña",10,1.5],["Ceuta",6,0.5],["Extremadura",8,1.5],["Galicia",8,1.5],
+    ["Comunidad de Madrid",6,0.75],["Melilla",6,0.5],["Región de Murcia",8,1.5],["Navarra",6,0.5],
+    ["País Vasco",4,0.5],["La Rioja",7,1.0],["Comunidad Valenciana",10,1.5]
+  ];
+  function fillComunidades(sel){
+    COMUNIDADES.forEach(function(c,i){
+      var o=document.createElement("option"); o.value=i; o.textContent=c[0]; sel.appendChild(o);
+    });
+    sel.value = "12"; // Madrid por defecto
+  }
+  var sel = $("comunidad"); fillComunidades(sel);
+  var selAuto = $("comunidad-auto"); fillComunidades(selAuto);
+  sel.addEventListener("change", function(){ selAuto.value = sel.value; });
+  selAuto.addEventListener("change", function(){ sel.value = selAuto.value; });
+
+  var tipo = "fija";
+  var modo = "compra";
+  var vista = "anual";
+  var lastSchedule = null, lastYearly = null, lastBase = null, lastSummary = "";
+
+  function num(id, def){ var v = parseFloat($(id).value); return isFinite(v) ? v : def; }
+  function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
+
+  function annuity(balance, annualRate, months){
+    var i = annualRate/100/12;
+    if (months <= 0) return balance;
+    if (i <= 0) return balance/months;
+    return balance * i / (1 - Math.pow(1+i, -months));
+  }
+
+  function simulate(principal, totalMonths, ratesFn, extra){
+    var balance = principal, payment = 0, prevRate = null;
+    var rows = [], yearly = [], totInt = 0, totPaid = 0;
+    var yInt=0, yCap=0, yPaid=0;
+    for (var m=0; m<totalMonths && balance > 0.005; m++){
+      var rate = ratesFn(m);
+      if (rate !== prevRate){ payment = annuity(balance, rate, totalMonths - m); prevRate = rate; }
+      var i = rate/100/12;
+      var interest = balance * i;
+      var cap = payment - interest;
+      var extraPay = extra || 0;
+      if (cap + extraPay > balance){ extraPay = Math.max(0, balance - cap); }
+      if (cap > balance){ cap = balance; }
+      var paid = cap + interest + extraPay;
+      balance -= (cap + extraPay);
+      totInt += interest; totPaid += paid;
+      rows.push({mes:m+1, cuota:paid, interes:interest, capital:cap+extraPay, pendiente:Math.max(0,balance)});
+      yInt+=interest; yCap+=cap+extraPay; yPaid+=paid;
+      if ((m+1)%12===0 || balance<=0.005){
+        yearly.push({anio:Math.ceil((m+1)/12), pagado:yPaid, interes:yInt, capital:yCap, pendiente:Math.max(0,balance)});
+        yInt=0; yCap=0; yPaid=0;
+      }
+    }
+    return {rows:rows, yearly:yearly, totalIntereses:totInt, totalPagado:totPaid, meses:rows.length, cuotaInicial: rows.length? rows[0].cuota : 0};
+  }
+
+  function currentRates(){
+    if (tipo === "fija"){
+      var t = clamp(num("tin-fija",3),0,15);
+      return { fn:function(){ return t; }, tinLabel: fmtPct(t), contexto:"Hipoteca fija · TIN " + fmtPct(t) };
+    }
+    if (tipo === "variable"){
+      var tv = clamp(num("euribor",2.5),-1,15) + clamp(num("diferencial",0.99),0,10);
+      return { fn:function(){ return tv; }, tinLabel: fmtPct(tv), contexto:"Hipoteca variable · euríbor + diferencial = " + fmtPct(tv) + " (simulado constante)" };
+    }
+    var tf = clamp(num("tin-mixta-fija",2.6),0,15);
+    var mesesFijos = clamp(Math.round(num("anios-fijos",5)),1,25)*12;
+    var tvar = clamp(num("euribor-m",2.5),-1,15) + clamp(num("diferencial-m",0.99),0,10);
+    return { fn:function(m){ return m < mesesFijos ? tf : tvar; },
+             tinLabel: fmtPct(tf) + " → " + fmtPct(tvar),
+             contexto:"Hipoteca mixta · " + fmtPct(tf) + " los primeros " + (mesesFijos/12) + " años, después " + fmtPct(tvar) };
+  }
+
+  function computeTAE(principal, base, rates){
+    if (principal <= 0 || !base.meses) return null;
+    var comPct = clamp(num("com-apertura",0),0,5);
+    var anuales = Math.max(0,num("seg-hogar",0)) + Math.max(0,num("seg-vida",0)) + Math.max(0,num("otros-anuales",0));
+    var tasacion = modo === "compra" ? Math.max(0,num("coste-tasacion",350)) : 350;
+    var upfront = principal * comPct/100 + tasacion;
+    var net = principal - upfront;
+    var pago = base.cuotaInicial + anuales/12;
+    var n = base.meses;
+    if (net <= 0 || pago <= 0) return null;
+    if (pago * n <= net) return 0;
+    function pv(r){ return r <= 0 ? pago*n : pago * (1 - Math.pow(1+r,-n)) / r; }
+    var lo = 0, hi = 0.05, mid = 0;
+    for (var k=0;k<80;k++){ mid = (lo+hi)/2; if (pv(mid) > net) lo = mid; else hi = mid; }
+    var tae = (Math.pow(1+mid,12)-1)*100;
+    return { tae: tae, upfront: upfront, anuales: anuales, comPct: comPct };
+  }
+
+  function syncPair(inputId, rangeId){
+    var inp=$(inputId), rng=$(rangeId);
+    inp.addEventListener("input", function(){ rng.value = inp.value; calc(); });
+    rng.addEventListener("input", function(){ inp.value = rng.value; calc(); });
+  }
+  syncPair("precio","precio-r"); syncPair("ahorro","ahorro-r");
+  syncPair("plazo","plazo-r"); syncPair("extra","extra-r");
+
+  ["tin-fija","euribor","diferencial","tin-mixta-fija","anios-fijos","euribor-m","diferencial-m",
+   "tipo-vivienda","comunidad","comunidad-auto","tipo-reducido","coste-notaria","coste-registro","coste-gestoria","coste-tasacion",
+   "ingresos","otras-deudas","com-apertura","seg-hogar","seg-vida","otros-anuales",
+   "auto-terreno","auto-vendedor","auto-construccion","auto-ahorro","auto-licencias","auto-proyecto","auto-fijos","auto-carencia"
+  ].forEach(function(id){
+    $(id).addEventListener("input", calc); $(id).addEventListener("change", calc);
+  });
+
+  function setTipo(t){
+    tipo = t;
+    ["fija","variable","mixta"].forEach(function(k){
+      $("tipo-"+k).setAttribute("aria-pressed", k===t ? "true":"false");
+      $("fields-"+k).hidden = k!==t;
+    });
+    calc();
+  }
+  $("tipo-fija").addEventListener("click", function(){ setTipo("fija"); });
+  $("tipo-variable").addEventListener("click", function(){ setTipo("variable"); });
+  $("tipo-mixta").addEventListener("click", function(){ setTipo("mixta"); });
+
+  function setModo(m){
+    modo = m;
+    $("modo-compra").setAttribute("aria-pressed", m==="compra" ? "true":"false");
+    $("modo-auto").setAttribute("aria-pressed", m==="auto" ? "true":"false");
+    $("form-compra").hidden = m!=="compra";
+    $("gastos-compra-card").hidden = m!=="compra";
+    $("form-auto").hidden = m!=="auto";
+    $("gastos-auto-card").hidden = m!=="auto";
+    $("r-extra-k").textContent = m==="auto" ? "Ahorro que aportas al proyecto" : "Dinero necesario al firmar";
+    calc();
+  }
+  $("modo-compra").addEventListener("click", function(){ setModo("compra"); });
+  $("modo-auto").addEventListener("click", function(){ setModo("auto"); });
+
+  $("vista-anual").addEventListener("click", function(){ vista="anual"; renderTabla(); });
+  $("vista-mensual").addEventListener("click", function(){ vista="mensual"; renderTabla(); });
+
+  function renderTabla(){
+    $("vista-anual").setAttribute("aria-pressed", vista==="anual"?"true":"false");
+    $("vista-mensual").setAttribute("aria-pressed", vista==="mensual"?"true":"false");
+    if (!lastSchedule) return;
+    var head=$("tabla-head"), body=$("tabla-body");
+    if (vista==="anual"){
+      head.innerHTML = "<tr><th>Año</th><th>Pagado</th><th>Intereses</th><th>Capital</th><th>Pendiente</th></tr>";
+      body.innerHTML = lastYearly.map(function(y){
+        return "<tr><td><strong>"+y.anio+"</strong></td><td class='mono'>"+fmt.format(y.pagado)+"</td><td class='mono'>"+fmt.format(y.interes)+"</td><td class='mono'>"+fmt.format(y.capital)+"</td><td class='mono'>"+fmt.format(y.pendiente)+"</td></tr>";
+      }).join("");
+    } else {
+      head.innerHTML = "<tr><th>Mes</th><th>Cuota</th><th>Intereses</th><th>Capital</th><th>Pendiente</th></tr>";
+      body.innerHTML = lastSchedule.rows.map(function(r){
+        return "<tr><td><strong>"+r.mes+"</strong></td><td class='mono'>"+fmt2.format(r.cuota)+"</td><td class='mono'>"+fmt2.format(r.interes)+"</td><td class='mono'>"+fmt2.format(r.capital)+"</td><td class='mono'>"+fmt2.format(r.pendiente)+"</td></tr>";
+      }).join("");
+    }
+  }
+
+  function renderChart(yearly){
+    var svg = $("chart");
+    if (!yearly.length){ svg.innerHTML=""; return; }
+    var max = 0;
+    yearly.forEach(function(y){ max = Math.max(max, y.capital + y.interes); });
+    if (max<=0) max=1;
+    var W=720,H=150,base=142,top=6, n=yearly.length;
+    $("chart-last").textContent = "Año " + n;
+    var slot = W/n, bw = Math.max(3, Math.min(26, slot*0.55));
+    var parts = "";
+    yearly.forEach(function(y,i){
+      var x = i*slot + (slot-bw)/2;
+      var hTot = (y.capital+y.interes)/max*(base-top);
+      var hInt = (y.interes)/max*(base-top);
+      var hCap = hTot - hInt;
+      parts += "<rect x='"+x.toFixed(1)+"' y='"+(base-hTot).toFixed(1)+"' width='"+bw+"' height='"+Math.max(hCap,0).toFixed(1)+"' fill='#0b4f5c'><title>Año "+y.anio+": capital "+fmt.format(y.capital)+"</title></rect>";
+      parts += "<rect x='"+x.toFixed(1)+"' y='"+(base-hInt).toFixed(1)+"' width='"+bw+"' height='"+Math.max(hInt,0).toFixed(1)+"' fill='#e8a317'><title>Año "+y.anio+": intereses "+fmt.format(y.interes)+"</title></rect>";
+    });
+    parts += "<line x1='0' y1='"+base+"' x2='"+W+"' y2='"+base+"' stroke='#9db4ba' stroke-width='1'/>";
+    svg.innerHTML = parts;
+  }
+
+  function calc(){
+    var plazoAnios = clamp(Math.round(num("plazo",30)),1,50);
+    var meses = plazoAnios*12;
+    var rates = currentRates();
+    var caIdx = modo==="auto" ? parseInt(selAuto.value,10) : parseInt(sel.value,10);
+    var ca = COMUNIDADES[isFinite(caIdx)?caIdx:12] || COMUNIDADES[12];
+    var principal = 0, firma = 0, detalleFirma = "";
+
+    if (modo === "compra"){
+      var precio = clamp(num("precio",180000),0,5000000);
+      var ahorro = clamp(num("ahorro",36000),0,precio);
+      principal = Math.max(0, precio - ahorro);
+
+      $("ahorro-pct").textContent = precio>0 ? "= " + (ahorro/precio*100).toLocaleString("es-ES",{maximumFractionDigits:1}) + " % del precio" : "";
+      $("importe").textContent = fmt.format(principal);
+      var ltv = precio>0 ? principal/precio*100 : 0;
+      $("ltv-note").textContent = principal===0 ? " — sin hipoteca: pagas la vivienda al contado." :
+        " — el banco financia el " + ltv.toLocaleString("es-ES",{maximumFractionDigits:0}) + " % del precio" +
+        (ltv>80 ? " (por encima del 80 % habitual: muchos bancos lo rechazan o encarecen el tipo)." : ".");
+
+      // --- gastos de compra
+      var esNueva = $("tipo-vivienda").value === "nueva";
+      var reducidoRaw = $("tipo-reducido").value;
+      var reducido = parseFloat(reducidoRaw);
+      var usaReducido = isFinite(reducido) && reducido > 0;
+      var impuesto, ajd = 0;
+      if (esNueva){
+        impuesto = precio * 0.10;
+        var ajdRate = usaReducido ? reducido : ca[2];
+        ajd = precio * ajdRate/100;
+        $("impuesto-nombre").textContent = "IVA (10 %)";
+        $("row-ajd").hidden = false;
+        $("ajd-valor").textContent = fmt.format(ajd) + (usaReducido ? " (AJD al tipo reducido del " + ajdRate.toLocaleString("es-ES") + " %)" : "");
+      } else {
+        var itpRate = usaReducido ? reducido : ca[1];
+        impuesto = precio * itpRate/100;
+        $("impuesto-nombre").textContent = "Impuesto de Transmisiones — ITP al " + itpRate.toLocaleString("es-ES") + " % en " + ca[0] + (usaReducido ? " (tipo reducido aplicado)" : "");
+        $("row-ajd").hidden = true;
+      }
+      $("impuesto-valor").textContent = fmt.format(impuesto);
+      var otros = num("coste-notaria",900)+num("coste-registro",500)+num("coste-gestoria",400)+num("coste-tasacion",350);
+      var gastos = impuesto + ajd + otros;
+      $("gastos-total").textContent = fmt.format(gastos);
+
+      firma = ahorro + gastos;
+      detalleFirma = "Entrada (" + fmt.format(ahorro) + ") + gastos (" + fmt.format(gastos) + ")";
+      $("dinero-firma").className = "callout warn";
+      $("dinero-firma").innerHTML = "<strong>Dinero que necesitas el día de la firma: " + fmt.format(firma) + "</strong>" +
+        "Entrada (" + fmt.format(ahorro) + ") + gastos (" + fmt.format(gastos) + "). " +
+        (ahorro>0 ? "Si tus ahorros totales son justo la entrada, te faltan " + fmt.format(gastos) + " para los gastos." : "Sin entrada aportada, suma también el ahorro que exija el banco.");
+    } else {
+      // --- autopromotor
+      var T = clamp(num("auto-terreno",80000),0,5000000);
+      var C = clamp(num("auto-construccion",150000),0,5000000);
+      var ahorroA = clamp(num("auto-ahorro",50000),0,10000000);
+      var licPct = clamp(num("auto-licencias",4),0,30);
+      var proyPct = clamp(num("auto-proyecto",8),0,40);
+      var fijos = Math.max(0,num("auto-fijos",2500));
+      var deEmpresa = $("auto-vendedor").value === "empresa";
+      var impTerreno, ajdTerreno = 0;
+      if (deEmpresa){
+        impTerreno = T * 0.21;
+        ajdTerreno = T * ca[2]/100;
+        $("auto-imp-terreno-nombre").textContent = "IVA del terreno (21 %, venta por empresa)";
+        $("auto-row-ajd-terreno").hidden = false;
+        $("auto-ajd-terreno").textContent = fmt.format(ajdTerreno) + " (AJD al " + ca[2].toLocaleString("es-ES") + " % en " + ca[0] + ")";
+      } else {
+        impTerreno = T * ca[1]/100;
+        $("auto-imp-terreno-nombre").textContent = "ITP del terreno al " + ca[1].toLocaleString("es-ES") + " % en " + ca[0];
+        $("auto-row-ajd-terreno").hidden = true;
+      }
+      var ivaConst = C * 0.10;
+      var ajdObra = C * ca[2]/100;
+      var licValor = C * licPct/100;
+      var proyValor = C * proyPct/100;
+      var gastosAuto = impTerreno + ajdTerreno + ivaConst + ajdObra + licValor + proyValor + fijos;
+      var totalProyecto = T + C + gastosAuto;
+      principal = Math.max(0, totalProyecto - ahorroA);
+      firma = ahorroA;
+      detalleFirma = "Ahorro aportado al proyecto de " + fmt.format(totalProyecto);
+
+      $("auto-imp-terreno").textContent = fmt.format(impTerreno);
+      $("auto-iva-const").textContent = fmt.format(ivaConst);
+      $("auto-ajd-obra").textContent = fmt.format(ajdObra) + " (al " + ca[2].toLocaleString("es-ES") + " %)";
+      $("auto-lic-valor").textContent = fmt.format(licValor);
+      $("auto-proy-valor").textContent = fmt.format(proyValor);
+      $("auto-fijos-valor").textContent = fmt.format(fijos);
+      $("auto-gastos-total").textContent = fmt.format(gastosAuto);
+      $("auto-total").textContent = fmt.format(totalProyecto);
+      $("auto-importe").textContent = fmt.format(principal);
+      var ltvA = totalProyecto>0 ? principal/totalProyecto*100 : 0;
+      $("auto-ltv").textContent = " — el banco financiaría el " + ltvA.toLocaleString("es-ES",{maximumFractionDigits:0}) + " % del coste total del proyecto" +
+        (ltvA>80 ? " (por encima del 80 % habitual en autopromoción: probablemente te pedirán más ahorro propio)." : ".");
+
+      // fases de disposición
+      var fases = [["A la firma (compra del terreno y arranque)",20],["Certificación 1 — cimentación y estructura",25],["Certificación 2 — cerramientos y cubierta",25],["Certificación 3 — instalaciones y acabados",20],["Final de obra y primera ocupación",10]];
+      $("auto-fases").innerHTML = fases.map(function(f){
+        return "<tr><td>"+f[0]+"</td><td class='mono'>"+f[1]+" %</td><td class='mono'>"+fmt.format(principal*f[1]/100)+"</td></tr>";
+      }).join("");
+
+      var carencia = parseInt($("auto-carencia").value,10) || 0;
+      var rate0 = rates.fn(0);
+      var boxA = $("auto-carencia-box");
+      if (carencia > 0 && principal > 0){
+        var cuotaCarencia = principal * (rate0/100/12);
+        boxA.className = "callout warn";
+        boxA.innerHTML = "<strong>Carencia de " + carencia + " meses: solo pagas intereses</strong>" +
+          "Durante la obra pagas intereses solo sobre lo ya dispuesto. Si estuviera dispuesto todo el préstamo (" + fmt.format(principal) + ") al " + fmtPct(rate0) + ", la cuota de carencia sería de " + fmt2.format(cuotaCarencia) + " al mes como máximo. " +
+          "La cuota de amortización que ves en el resultado es la calculada a plazo completo una vez terminada la obra; si la carencia se descuenta del plazo total, el banco la recalculará al alza sobre el plazo restante.";
+      } else {
+        boxA.className = "callout warn";
+        boxA.innerHTML = "<strong>Sin carencia seleccionada</strong>Empezarías a amortizar capital desde la primera cuota, algo poco habitual durante la obra: valora pedir 12–24 meses de carencia.";
+      }
+    }
+
+    // --- simulación base
+    var base = simulate(principal, meses, rates.fn, 0);
+    lastBase = base; lastSchedule = base; lastYearly = base.yearly;
+
+    $("cuota").textContent = base.cuotaInicial.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2});
+    $("cuota-contexto").textContent = (modo==="auto" ? "Hipoteca autopromotor · " : "") + rates.contexto + " · " + plazoAnios + " años";
+    $("r-importe").textContent = fmt.format(principal);
+    $("r-tin").textContent = rates.tinLabel;
+    $("r-intereses").textContent = fmt.format(base.totalIntereses);
+    $("r-total").textContent = fmt.format(base.totalPagado);
+    $("r-firma").textContent = fmt.format(firma);
+    $("d-capital").textContent = fmt.format(principal);
+    $("d-intereses").textContent = fmt.format(base.totalIntereses);
+    var total = principal + base.totalIntereses;
+    var frac = total>0 ? principal/total : 1;
+    $("donut-arc").setAttribute("stroke-dasharray", (frac*238.76).toFixed(1) + " 238.76");
+
+    // --- TAE estimada
+    var taeInfo = computeTAE(principal, base, rates);
+    if (taeInfo){
+      $("tae-valor").textContent = fmtPct(taeInfo.tae);
+      $("r-tae").textContent = fmtPct(taeInfo.tae);
+      $("tae-nota").textContent = " — incluye " + fmt.format(taeInfo.upfront) + " de gastos iniciales (comisión de apertura y tasación) y " + fmt.format(taeInfo.anuales) + " al año en seguros y otros gastos. Con todo a cero, la TAE apenas supera al TIN por el efecto de la tasación.";
+    } else {
+      $("tae-valor").textContent = "—";
+      $("r-tae").textContent = "—";
+      $("tae-nota").textContent = "";
+    }
+
+    // --- resumen exportable
+    lastSummary =
+      "Simulación de hipoteca — hipotecalmes.es\n" +
+      "Modo: " + (modo==="auto" ? "Autopromoción" : "Compra de vivienda") + "\n" +
+      "Importe del préstamo: " + fmt.format(principal) + "\n" +
+      "Cuota mensual: " + fmt2.format(base.cuotaInicial) + "\n" +
+      "Tipo: " + rates.contexto + "\n" +
+      "Plazo: " + plazoAnios + " años\n" +
+      "Intereses totales: " + fmt.format(base.totalIntereses) + "\n" +
+      "Coste total del préstamo: " + fmt.format(base.totalPagado) + "\n" +
+      "TAE estimada: " + (taeInfo ? fmtPct(taeInfo.tae) : "—") + "\n" +
+      (modo==="auto" ? "Ahorro aportado al proyecto: " : "Dinero necesario al firmar: ") + fmt.format(firma) + "\n" +
+      "Simulación orientativa, sin valor contractual. La oferta vinculante es la FEIN del banco.";
+
+    // --- asequibilidad
+    var ingresos = num("ingresos",0), deudas = Math.max(0,num("otras-deudas",0));
+    var ratio = ingresos>0 ? (base.cuotaInicial + deudas)/ingresos*100 : 0;
+    var box = $("afford-box"), fill = $("meter-fill");
+    fill.style.width = clamp(ratio,0,100) + "%";
+    if (ingresos<=0){
+      box.className="callout warn";
+      box.innerHTML = "<strong>Escribe tus ingresos para ver el veredicto</strong>La cuota es de " + fmt.format(base.cuotaInicial) + " al mes.";
+      fill.style.background = "var(--warn)";
+    } else if (ratio <= 30){
+      box.className="callout good";
+      box.innerHTML = "<strong>Dentro de lo recomendable: " + ratio.toLocaleString("es-ES",{maximumFractionDigits:1}) + " % de tus ingresos</strong>Cuota + deudas suman " + fmt.format(base.cuotaInicial+deudas) + " de " + fmt.format(ingresos) + " netos al mes. Los bancos suelen verlo con buenos ojos.";
+      fill.style.background = "var(--good)";
+    } else if (ratio <= 35){
+      box.className="callout warn";
+      box.innerHTML = "<strong>En el límite: " + ratio.toLocaleString("es-ES",{maximumFractionDigits:1}) + " % de tus ingresos</strong>Cuota + deudas suman " + fmt.format(base.cuotaInicial+deudas) + " de " + fmt.format(ingresos) + " netos. Es el máximo que muchos bancos aceptan: valora una entrada mayor o un plazo más largo.";
+      fill.style.background = "var(--warn)";
+    } else {
+      box.className="callout bad";
+      box.innerHTML = "<strong>Demasiado justo: " + ratio.toLocaleString("es-ES",{maximumFractionDigits:1}) + " % de tus ingresos</strong>Cuota + deudas suman " + fmt.format(base.cuotaInicial+deudas) + " de " + fmt.format(ingresos) + " netos. Lo probable es que el banco lo rechace o que cualquier imprevisto te ahogue: busca una vivienda más barata o ahorra más entrada.";
+      fill.style.background = "var(--bad)";
+    }
+
+    // --- amortización anticipada
+    var extra = clamp(num("extra",0),0,100000);
+    var er = $("extra-result");
+    if (extra>0 && principal>0){
+      var conExtra = simulate(principal, meses, rates.fn, extra);
+      var mesesAhorrados = base.meses - conExtra.meses;
+      var intAhorrados = base.totalIntereses - conExtra.totalIntereses;
+      var anios = Math.floor(mesesAhorrados/12), mRest = mesesAhorrados%12;
+      var plazoTxt = (anios>0 ? anios + (anios===1?" año":" años") : "") + (anios>0 && mRest>0 ? " y " : "") + (mRest>0 ? mRest + (mRest===1?" mes":" meses") : "");
+      if (!plazoTxt) plazoTxt = "menos de un mes";
+      er.innerHTML = "<div class='callout good'><strong>Te ahorras " + fmt.format(intAhorrados) + " en intereses</strong>" +
+        "Pagando " + fmt.format(extra) + " extra al mes terminas " + plazoTxt + " antes (" +
+        Math.floor(conExtra.meses/12) + " años y " + (conExtra.meses%12) + " meses en total) y tus intereses bajan de " +
+        fmt.format(base.totalIntereses) + " a " + fmt.format(conExtra.totalIntereses) + ".</div>";
+      lastSchedule = conExtra; lastYearly = conExtra.yearly;
+    } else {
+      er.innerHTML = "<p class='note'>Mueve la cantidad extra para ver el ahorro. Ejemplo: 150 € más al mes en una hipoteca típica ahorra decenas de miles de euros en intereses.</p>";
+      lastSchedule = base; lastYearly = base.yearly;
+    }
+
+    renderChart(lastYearly);
+    renderTabla();
+  }
+
+  // --- exportar / copiar
+  function downloadFile(name, content, type){
+    var blob = new Blob([content], {type: type});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+  function copyText(text, statusEl, okMsg){
+    function done(){ if (statusEl) statusEl.textContent = okMsg; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ if (statusEl) statusEl.textContent = "No se pudo copiar automáticamente."; }
+      document.body.removeChild(ta);
+    }
+  }
+  $("btn-descargar").addEventListener("click", function(){
+    downloadFile("simulacion-hipoteca.txt", lastSummary, "text/plain;charset=utf-8");
+  });
+  $("btn-csv").addEventListener("click", function(){
+    if (!lastSchedule) return;
+    var lines = ["Mes;Cuota;Intereses;Capital;Pendiente"];
+    lastSchedule.rows.forEach(function(r){
+      lines.push([r.mes, r.cuota.toFixed(2).replace(".",","), r.interes.toFixed(2).replace(".",","), r.capital.toFixed(2).replace(".",","), r.pendiente.toFixed(2).replace(".",",")].join(";"));
+    });
+    downloadFile("tabla-amortizacion.csv", lines.join("\n"), "text/csv;charset=utf-8");
+  });
+  $("btn-copiar").addEventListener("click", function(){
+    copyText(lastSummary, $("copy-status"), "Resumen copiado al portapapeles.");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var el = $(btn.getAttribute("data-copy"));
+      if (el) copyText(el.textContent, $("git-copy-status"), "Copiado al portapapeles.");
+    });
+  });
+
+  calc();
+})();
+</script>
+</body>
+</html>
