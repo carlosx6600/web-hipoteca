@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <title>Calculadora de Hipoteca en España — Cuota, Gastos, TAE y Autopromotor | hipotecalmes.es</title>
-<meta name="description" content="Calcula tu cuota mensual de hipoteca en España: fija, variable y mixta, TAE estimada, gastos e impuestos por comunidad autónoma (ITP, IVA y AJD), tabla de amortización, amortización anticipada y modo autopromotor para construir tu propia casa." />
+<meta name="description" content="Calcula gratis tu cuota mensual de hipoteca en España: fija, variable y mixta, TAE estimada, gastos e impuestos por comunidad autónoma (ITP, IVA y AJD), tabla de amortización, amortización anticipada y modo autopromotor para construir tu propia casa. Sin registro." />
 <meta name="robots" content="index, follow" />
 <meta name="author" content="hipotecalmes.es" />
 <link rel="canonical" href="https://hipotecalmes.es/" />
@@ -13,12 +13,12 @@
 <meta property="og:locale" content="es_ES" />
 <meta property="og:site_name" content="hipotecalmes.es" />
 <meta property="og:title" content="Calculadora de Hipoteca en España — Cuota, Gastos, TAE y Autopromotor" />
-<meta property="og:description" content="Cuota mensual, intereses totales, gastos por comunidad autónoma, tabla de amortización y simulador de autopromoción." />
+<meta property="og:description" content="Cuota mensual, intereses totales, gastos por comunidad autónoma, tabla de amortización y simulador de autopromoción. Gratis y sin registro." />
 <meta property="og:url" content="https://hipotecalmes.es/" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Calculadora de Hipoteca en España — hipotecalmes.es" />
 <meta name="twitter:description" content="Calcula tu cuota, la TAE estimada y todos los gastos de comprar o construir tu vivienda en España." />
-<meta name="theme-color" content="#14384a" />
+<meta name="theme-color" content="#0b4f5c" />
 <link rel="icon" href="data:," />
 <script type="application/ld+json">
 {
@@ -55,61 +55,48 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f6f4ef; --surface:#fffefa; --surface-2:#efeadf; --ink:#1d2320; --muted:#4f5d55;
-    --line:#ddd6c8; --brand:#14384a; --brand-2:#0f2b38; --accent:#b08d4f; --accent-ink:#6d5426;
-    --good:#1e6b45; --good-bg:#e4efe7; --warn:#7a5a12; --warn-bg:#f6ecd4; --bad:#a3271f; --bad-bg:#f9e6e2;
-    --radius:10px; --bottom-padding:0px;
-    --serif:"Fraunces",Georgia,"Times New Roman",serif;
-    --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --bg:#eef2f4; --surface:#ffffff; --surface-2:#f4f7f8; --ink:#12242b; --muted:#5a6d74;
+    --line:#d7e0e3; --brand:#0b4f5c; --brand-2:#083a44; --accent:#e8a317; --accent-ink:#7a5200;
+    --good:#177245; --good-bg:#e3f2e8; --warn:#9a6a00; --warn-bg:#fdf0d0; --bad:#b42318; --bad-bg:#fdecea;
+    --radius:16px; --bottom-padding:0px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#141816; --surface:#1b201d; --surface-2:#232a25; --ink:#eceee8; --muted:#a9b3a8;
-      --line:#323a33; --brand:#3d7f9c; --brand-2:#16262e; --accent:#c9a86a; --accent-ink:#c9a86a;
-      --good:#6fc493; --good-bg:#1d3226; --warn:#d9b45e; --warn-bg:#332c14; --bad:#ff9a8d; --bad-bg:#3a211d;
+      --bg:#0c1619; --surface:#142227; --surface-2:#1a2c32; --ink:#eef5f6; --muted:#9db4ba;
+      --line:#2a3f46; --brand:#2a9db3; --brand-2:#0e2c34; --accent:#f2b93b; --accent-ink:#f2b93b;
+      --good:#4cc07c; --good-bg:#173527; --warn:#f2b93b; --warn-bg:#3a2f10; --bad:#ff8a7a; --bad-bg:#3d1d19;
     }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.65}
+  body{margin:0;font-family:"Public Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.5}
   button,select,input{font:inherit;min-height:44px}
-  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.25}
-  a{color:var(--brand)}
   .mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
-  /* Masthead de publicación */
-  .masthead{background:var(--surface);border-bottom:1px solid var(--line)}
-  .masthead-top{max-width:1120px;margin:0 auto;padding:9px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line)}
-  .masthead-main{max-width:1120px;margin:0 auto;padding:24px 18px 6px}
-  .brand{display:inline-flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-size:1.65rem;font-weight:700;letter-spacing:-.01em}
-  .brand-mark{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:var(--brand);color:#fff;border-radius:5px;font-size:1.25rem}
-  .tagline{margin:8px 0 0;color:var(--muted);font-size:.98rem;max-width:660px}
-  .mainnav{max-width:1120px;margin:0 auto;padding:10px 18px 14px;display:flex;gap:2px;flex-wrap:wrap;align-items:center}
-  .mainnav a{color:var(--ink);text-decoration:none;font-size:.88rem;font-weight:600;padding:8px 10px;border-radius:6px}
-  .mainnav a:hover{background:var(--surface-2)}
-  /* Introducción editorial */
-  .intro{padding:36px 0 10px}
-  .kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin:0 0 10px}
-  .intro h1{font-size:clamp(2rem,4.6vw,2.9rem);line-height:1.12;margin:0 0 14px;letter-spacing:-.01em}
-  .lede{font-size:1.12rem;line-height:1.6;max-width:740px;margin:0 0 20px}
-  .lede strong{color:var(--brand)}
-  .keyfigures{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;max-width:820px;margin:0 0 26px}
-  .keyfig{border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;background:var(--surface)}
-  .keyfig .k{font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
-  .keyfig .v{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--brand);margin:0}
-  .keyfig .d{font-size:.83rem;color:var(--muted);margin:4px 0 0}
-  .dateline{font-size:.85rem;color:var(--muted);margin:0 0 26px}
-  .rule{border:none;border-top:1px solid var(--line);margin:30px 0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+  /* Top nav */
+  .topnav{position:sticky;top:0;z-index:20;background:var(--brand-2);color:#fff}
+  .topnav-in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .topnav .brandname{font-weight:800;margin-right:10px;color:#fff;text-decoration:none}
+  .topnav a.nl{color:#d7e8eb;text-decoration:none;font-size:.88rem;font-weight:600;padding:9px 10px;border-radius:8px}
+  .topnav a.nl:hover{background:rgba(255,255,255,.12);color:#fff}
+  /* Header */
+  header.hero{background:linear-gradient(160deg,var(--brand-2),var(--brand));color:#fff;padding:30px 0 64px;margin-bottom:-38px}
+  .hero-in{max-width:1180px;margin:0 auto;padding:0 18px}
+  .hero h1{font-size:clamp(1.9rem,4.5vw,3rem);line-height:1.08;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+  .hero p{margin:0;max-width:680px;color:#d7e8eb;font-size:1.05rem}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;font-size:.83rem;color:#eaf4f5}
+  .updated{margin-top:14px;font-size:.83rem;color:#b9d4d9}
   /* Layout */
   .grid{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
-  @media(min-width:960px){.grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} .sticky{position:sticky;top:20px}}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:20px;overflow-x:auto}
-  .card h2{font-size:1.25rem;margin:0 0 4px;letter-spacing:-.01em}
-  .card h2 .num{display:inline-block;font-family:var(--serif);color:var(--brand);font-size:1rem;margin-right:8px}
-  .card h3{font-size:1.05rem;margin:20px 0 6px}
+  @media(min-width:960px){.grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr)} .sticky{position:sticky;top:64px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:20px}
+  .card h2{font-size:1.15rem;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+  .card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--brand);color:#fff;font-size:.85rem;margin-right:8px;vertical-align:2px}
+  .card h3{font-size:1rem;margin:20px 0 6px}
   .card p{font-size:.95rem}
   .sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
   /* Fields */
@@ -118,40 +105,42 @@
   label.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;font-size:.95rem;margin-bottom:8px}
   label.lab .hint{font-weight:400;color:var(--muted);font-size:.8rem;text-align:right}
   .inputrow{display:flex;gap:10px;align-items:center}
-  .inputbox{flex:1;display:flex;align-items:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:8px;padding:0 12px}
+  .inputbox{flex:1;display:flex;align-items:center;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:0 12px}
   .inputbox:focus-within{border-color:var(--brand)}
   .inputbox input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font-weight:700;font-size:1.05rem;padding:10px 0;outline:none}
   .inputbox .unit{color:var(--muted);font-weight:600}
   input[type=range]{width:100%;accent-color:var(--brand);min-height:36px;cursor:pointer}
   .range-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.78rem;margin-top:-4px}
-  select{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:8px;color:var(--ink);padding:10px 12px;font-weight:600}
+  select{width:100%;background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:10px 12px;font-weight:600}
   .cols2{display:grid;grid-template-columns:1fr;gap:0 16px}
   @media(min-width:560px){.cols2{grid-template-columns:1fr 1fr}}
   /* Segmented */
-  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px}
-  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px}
-  .seg button,.seg2 button{border:0;border-radius:6px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer;padding:10px 4px;min-height:44px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:5px}
+  .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:5px}
+  .seg button,.seg2 button{border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;cursor:pointer;padding:10px 4px;min-height:44px}
   .seg button[aria-pressed="true"],.seg2 button[aria-pressed="true"]{background:var(--brand);color:#fff}
   .seg button:focus-visible,.seg2 button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .rate-fields{margin-top:16px}
-  .derived{background:var(--surface-2);border:1px dashed var(--line);border-radius:8px;padding:12px 14px;font-size:.92rem}
+  .derived{background:var(--surface-2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:.92rem}
   .derived strong{font-size:1.05rem}
   /* Result card */
-  .result{border-top:3px solid var(--brand)}
-  .cuota-label{color:var(--muted);font-size:.9rem;margin:0}
-  .cuota{font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.2rem);font-weight:600;line-height:1.05;margin:2px 0;color:var(--brand)}
-  .cuota small{font-size:1rem;color:var(--muted);font-family:var(--sans)}
+  .result{background:linear-gradient(165deg,var(--brand-2),var(--brand));color:#fff;border:none}
+  .result h2{color:#fff}
+  .cuota-label{color:#cfe6ea;font-size:.9rem;margin:0}
+  .cuota{font-size:clamp(2.4rem,6vw,3.4rem);font-weight:600;line-height:1.05;margin:2px 0 2px}
+  .cuota small{font-size:1rem;color:#cfe6ea;font-family:"Public Sans",sans-serif}
   .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-  .rstat{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
-  .rstat .k{font-size:.78rem;color:var(--muted);margin:0 0 2px}
-  .rstat .v{font-weight:600;font-size:1.05rem;margin:0}
-  .donut-row{display:flex;gap:18px;align-items:center;margin-top:20px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px}
+  .rstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px}
+  .rstat .k{font-size:.78rem;color:#cfe6ea;margin:0 0 2px}
+  .rstat .v{font-weight:600;font-size:1.08rem;margin:0}
+  .donut-row{display:flex;gap:18px;align-items:center;margin-top:20px;background:rgba(255,255,255,.07);border-radius:12px;padding:14px}
   .donut-row ul{list-style:none;margin:0;padding:0;font-size:.9rem}
-  .donut-row li{margin:5px 0}
+  .donut-row li{margin:5px 0;color:#e6f1f2}
   .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
   .exportrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-  .btn{border:1.5px solid var(--brand);background:var(--brand);color:#fff;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
+  .btn{border:1.5px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;min-height:44px}
   .btn.ghost{background:transparent;color:var(--brand)}
+  .result .btn{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.1);color:#fff}
   .btn:hover{filter:brightness(1.08)}
   /* Tables */
   table{width:100%;border-collapse:collapse;font-size:.94rem}
@@ -159,8 +148,8 @@
   th:first-child,td:first-child{text-align:left}
   thead th{color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
   tr.total td{font-weight:800;border-top:2px solid var(--ink);border-bottom:none;font-size:1rem}
-  .editable-cost{width:92px;text-align:right;border:1.5px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--ink);padding:6px 8px;font-weight:600;min-height:40px}
-  .callout{border-radius:8px;padding:14px 16px;font-size:.95rem;margin-top:14px}
+  .editable-cost{width:92px;text-align:right;border:1.5px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--ink);padding:6px 8px;font-weight:600;min-height:40px}
+  .callout{border-radius:12px;padding:14px 16px;font-size:.95rem;margin-top:14px}
   .callout.good{background:var(--good-bg);color:var(--good)}
   .callout.warn{background:var(--warn-bg);color:var(--warn)}
   .callout.bad{background:var(--bad-bg);color:var(--bad)}
@@ -169,26 +158,24 @@
   .meter{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
   .meter i{display:block;height:100%;background:var(--good);border-radius:99px;transition:width .3s}
   /* Amort table */
-  .tablewrap{max-height:430px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+  .tablewrap{max-height:430px;overflow-y:auto;border:1px solid var(--line);border-radius:12px}
   .tablewrap table th{position:sticky;top:0;background:var(--surface);z-index:1}
   .tablewrap td,.tablewrap th{padding:8px 10px;white-space:nowrap}
-  .toggle{display:inline-flex;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:12px}
-  .toggle button{border:0;background:transparent;border-radius:6px;padding:7px 14px;font-weight:700;color:var(--muted);cursor:pointer;min-height:40px}
+  .toggle{display:inline-flex;gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:12px}
+  .toggle button{border:0;background:transparent;border-radius:7px;padding:7px 14px;font-weight:700;color:var(--muted);cursor:pointer;min-height:40px}
   .toggle button[aria-pressed="true"]{background:var(--brand);color:#fff}
   /* Chart */
-  .chartbox{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px;overflow:hidden}
+  .chartbox{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px;overflow:hidden}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.83rem;color:var(--muted);margin-top:8px}
   /* Content */
   .cols3{display:grid;grid-template-columns:1fr;gap:16px}
   @media(min-width:820px){.cols3{grid-template-columns:repeat(3,1fr)}}
   .mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-  .mini h3{margin:0 0 8px;font-size:1.05rem}
+  .mini h3{margin:0 0 8px;font-size:1.02rem}
   .mini p{margin:0;color:var(--muted);font-size:.93rem}
-  .section-h{font-size:1.6rem;margin:34px 0 6px;letter-spacing:-.01em;padding-bottom:8px;border-bottom:1px solid var(--line)}
-  .section-sub{color:var(--muted);margin:12px 0 16px;max-width:760px}
-  .formula{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:8px;padding:16px 18px;font-family:var(--serif);font-size:1.08rem;margin:16px 0}
-  .formula small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-top:8px}
-  details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 18px;margin-bottom:10px}
+  .section-h{font-size:1.45rem;margin:34px 0 6px;letter-spacing:-.01em}
+  .section-sub{color:var(--muted);margin:0 0 16px;max-width:760px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
   details summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;display:flex;align-items:center}
   details p,details li{color:var(--muted);font-size:.95rem}
   details p{margin:0 0 14px}
@@ -200,18 +187,14 @@
   ul.check li{padding:9px 0 9px 30px;position:relative;border-bottom:1px solid var(--line);font-size:.95rem}
   ul.check li:last-child{border-bottom:none}
   ul.check li::before{content:"";position:absolute;left:2px;top:13px;width:14px;height:14px;border-radius:4px;background:var(--good-bg);border:2px solid var(--good)}
-  ul.sources{margin:0;padding-left:20px}
-  ul.sources li{margin-bottom:10px;font-size:.95rem}
-  pre.code{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:.78rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
-  footer{background:var(--surface);border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding:28px 18px 34px}
-  footer .foot-in{max-width:1120px;margin:0 auto}
-  footer .foot-brand{font-family:var(--serif);font-size:1.2rem;font-weight:700;color:var(--ink);margin:0 0 4px}
-  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0}
+  pre.code{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.78rem;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+  .placeholder{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:1px 7px;font-weight:700;font-size:.88em;white-space:nowrap}
+  footer{color:var(--muted);font-size:.85rem;padding:8px 18px 10px;max-width:900px;margin:0 auto;text-align:center}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-bottom:12px}
   footer nav a{color:var(--brand);font-weight:600;text-decoration:none}
-  footer p{margin:0 0 10px;max-width:860px}
   .savings-big{font-size:1.5rem;font-weight:600}
-  @media(max-width:640px){
-    .card{padding:18px}
+  @media(max-width:560px){
+    .card{padding:17px}
     .tablewrap table{font-size:.71rem}
     .tablewrap td,.tablewrap th{padding:7px 3px}
     table.plain{font-size:.76rem}
@@ -220,11 +203,10 @@
     .rgrid{grid-template-columns:1fr 1fr;gap:9px}
     .donut-row{flex-direction:row;gap:12px}
     .seg2{grid-template-columns:1fr}
-    .masthead-top span:last-child{display:none}
   }
   @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
   @media print{
-    .mainnav,.exportrow,.toggle,input[type=range]{display:none!important}
+    .topnav,.exportrow,.toggle,input[type=range]{display:none!important}
     body{background:#fff}
     .card,.mini{break-inside:avoid}
   }
@@ -232,41 +214,39 @@
 </head>
 <body>
 
-<header class="masthead">
-  <div class="masthead-top"><span>Publicación independiente · Financiación de vivienda en España</span><span>Actualizado: diciembre de 2025</span></div>
-  <div class="masthead-main">
-    <a class="brand" href="#calculadora"><span class="brand-mark">H</span>hipotecalmes.es</a>
-    <p class="tagline">Cuánto cuesta comprar o construir una casa en España, con los números por delante y sin venderte ninguna hipoteca.</p>
+<nav class="topnav" aria-label="Navegación principal">
+  <div class="topnav-in">
+    <a class="brandname" href="#calculadora">hipotecalmes.es</a>
+    <a class="nl" href="#calculadora">Calculadora</a>
+    <a class="nl" href="#autopromotor">Autopromotor</a>
+    <a class="nl" href="#cuotas-importe">Cuotas por importe</a>
+    <a class="nl" href="#gastos-comunidad">Gastos por comunidad</a>
+    <a class="nl" href="#guia-compra">Guía de compra</a>
+    <a class="nl" href="#faq">Preguntas frecuentes</a>
+    <a class="nl" href="#contacto">Contacto</a>
   </div>
-  <nav class="mainnav" aria-label="Navegación principal">
-    <a href="#calculadora">Calculadora</a>
-    <a href="#como-calculamos">Cómo calculamos</a>
-    <a href="#cuotas-importe">Cuotas por importe</a>
-    <a href="#gastos-comunidad">Gastos por comunidad</a>
-    <a href="#guia-compra">Guía de compra</a>
-    <a href="#autopromotor">Autopromotor</a>
-    <a href="#fuentes">Fuentes</a>
-    <a href="#faq">Preguntas frecuentes</a>
-    <a href="#sobre-web">Sobre esta web</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <h1>Calculadora de hipoteca en España</h1>
+    <p>Calcula tu cuota mensual, la TAE estimada, los intereses totales y todos los gastos de comprar una vivienda — o de construirla tú mismo como autopromotor — con los impuestos de tu comunidad autónoma.</p>
+    <div class="chips">
+      <span class="chip">Fija, variable y mixta</span>
+      <span class="chip">Modo autopromotor</span>
+      <span class="chip">ITP e IVA + AJD por comunidad</span>
+      <span class="chip">TAE estimada</span>
+      <span class="chip">Tabla de amortización completa</span>
+      <span class="chip">Sin registro</span>
+    </div>
+    <p class="updated">Tipos de ITP y AJD: tipos generales autonómicos, sin bonificaciones. Revísalos cada año, porque las comunidades pueden cambiarlos en sus leyes de presupuestos. Esta calculadora funciona en tu navegador: no se envía ni se guarda ningún dato.</p>
+  </div>
 </header>
 
 <div class="wrap" id="calculadora">
-  <section class="intro" aria-labelledby="h1">
-    <p class="kicker">Calculadora de hipoteca · España</p>
-    <h1 id="h1">Calculadora de hipoteca en España</h1>
-    <p class="lede">Una vivienda de 180.000&nbsp;€ con 36.000&nbsp;€ de entrada deja una hipoteca de 144.000&nbsp;€. Al 3&nbsp;% fijo a 30 años, la cuota es de <strong>607,11&nbsp;€ al mes</strong> y hacen falta <strong>48.950&nbsp;€ en efectivo</strong> el día de la firma. Cambia los datos y comprueba cuánto pagarías tú, con los impuestos de tu comunidad autónoma y la TAE estimada.</p>
-    <div class="keyfigures" aria-label="Ejemplo con los valores por defecto">
-      <div class="keyfig"><p class="k">Cuota mensual</p><p class="v">607,11 €</p><p class="d">Hipoteca de 144.000 € al 3 % fijo, 30 años</p></div>
-      <div class="keyfig"><p class="k">TAE estimada</p><p class="v">3,06 %</p><p class="d">Con los gastos iniciales incluidos en el cálculo</p></div>
-      <div class="keyfig"><p class="k">Efectivo al firmar</p><p class="v">48.950 €</p><p class="d">Entrada de 36.000 € más 12.950 € de gastos e impuestos</p></div>
-    </div>
-    <p class="dateline">Actualizado: diciembre de 2025 · Los tipos de ITP y AJD son los tipos generales autonómicos, sin bonificaciones. Se revisan cada año, porque las comunidades pueden cambiarlos en sus leyes de presupuestos. Esta calculadora funciona en tu navegador: no se envía ni se guarda ningún dato.</p>
-  </section>
   <div class="card" style="margin-bottom:20px">
-    <h2>Dos casos, dos cálculos distintos</h2>
-    <p class="sub" style="margin-bottom:12px">Comprar una vivienda construida no tiene los mismos gastos ni la misma hipoteca que construirla en tu propio terreno. Elige tu caso y la calculadora cambia los impuestos, los gastos y la forma de entregar el dinero:</p>
+    <h2>¿Qué quieres calcular?</h2>
+    <p class="sub" style="margin-bottom:12px">Comprar una vivienda ya construida no tiene los mismos gastos ni la misma hipoteca que construirla en tu propio terreno. Elige tu caso:</p>
     <div class="seg2" role="group" aria-label="Modo de cálculo">
       <button type="button" id="modo-compra" aria-pressed="true">Comprar una vivienda</button>
       <button type="button" id="modo-auto" aria-pressed="false">Autopromoción — construir mi casa</button>
@@ -576,12 +556,12 @@
         </div>
         <div class="donut-row">
           <svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="Proporción entre capital e intereses del préstamo">
-            <circle cx="46" cy="46" r="38" fill="none" stroke="#e3ded2" stroke-width="13"/>
-            <circle id="donut-arc" cx="46" cy="46" r="38" fill="none" stroke="#14384a" stroke-width="13" stroke-linecap="butt" transform="rotate(-90 46 46)" stroke-dasharray="0 239"/>
+            <circle cx="46" cy="46" r="38" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="13"/>
+            <circle id="donut-arc" cx="46" cy="46" r="38" fill="none" stroke="#f2b93b" stroke-width="13" stroke-linecap="butt" transform="rotate(-90 46 46)" stroke-dasharray="0 239"/>
           </svg>
           <ul>
-            <li><span class="dot" style="background:#14384a"></span>Capital: <strong class="mono" id="d-capital">—</strong></li>
-            <li><span class="dot" style="background:#b08d4f"></span>Intereses: <strong class="mono" id="d-intereses">—</strong></li>
+            <li><span class="dot" style="background:#f2b93b"></span>Capital: <strong class="mono" id="d-capital">—</strong></li>
+            <li><span class="dot" style="background:rgba(255,255,255,.35)"></span>Intereses: <strong class="mono" id="d-intereses">—</strong></li>
           </ul>
         </div>
         <div class="exportrow">
@@ -589,8 +569,8 @@
           <button type="button" class="btn" id="btn-csv">Descargar tabla (CSV)</button>
           <button type="button" class="btn" id="btn-copiar">Copiar resumen</button>
         </div>
-        <p class="note" style="margin:14px 0 0" id="copy-status" aria-live="polite"></p>
-        <p class="note" style="margin:10px 0 0">Simulación orientativa con el TIN indicado. La cuota vinculante es la de la oferta del banco (FEIN), donde manda la TAE.</p>
+        <p class="note" style="color:#cfe6ea;margin:14px 0 0" id="copy-status" aria-live="polite"></p>
+        <p class="note" style="color:#cfe6ea;margin:10px 0 0">Simulación orientativa con el TIN indicado. La cuota vinculante es la de la oferta del banco (FEIN), donde manda la TAE.</p>
       </section>
     </div>
   </div>
@@ -616,46 +596,26 @@
     </div>
   </section>
 
-  <!-- ============ CÓMO CALCULAMOS ============ -->
-  <section aria-labelledby="h-como">
-    <h2 class="section-h" id="como-calculamos">Cómo calculamos (y cómo comprobarlo)</h2>
-    <p class="section-sub">Nada de esta página es una cifra inventada: cada resultado sale de una fórmula y de los tipos oficiales de cada comunidad. Así puedes verificarlo con una hoja de cálculo.</p>
-    <div class="card">
-      <h3>La cuota: sistema francés</h3>
-      <p>En España la cuota es constante y se calcula con el sistema de amortización francés. Con un capital <em>C</em>, un tipo mensual <em>i</em> (TIN anual ÷ 12) y <em>n</em> meses:</p>
-      <p class="formula">cuota = C × i ÷ (1 − (1 + i)<sup>−n</sup>)
-      <small>Ejemplo con los valores de esta página: C = 144.000&nbsp;€, i = 0,03 ÷ 12 = 0,0025, n = 360 meses → cuota = 607,11&nbsp;€ al mes. Al principio de la vida del préstamo casi todo es interés; al final, casi todo es capital, como se ve en la tabla de amortización.</small></p>
-      <h3>La TAE estimada: tasa interna de retorno</h3>
-      <p>La TAE se estima como la tasa interna de retorno de los flujos del préstamo: lo que recibes (el capital menos la comisión de apertura y la tasación) frente a lo que pagas (cuotas más seguros y gastos anuales). Con todo a cero, la TAE apenas supera al TIN por el efecto de la tasación; en el ejemplo por defecto es del 3,06&nbsp;%. La TAE oficial es siempre la de la FEIN del banco.</p>
-      <h3>Impuestos y gastos por comunidad</h3>
-      <p>La calculadora aplica los tipos generales autonómicos: ITP para segunda mano (del 4&nbsp;% del País Vasco al 10&nbsp;% de Cataluña y la Comunidad Valenciana) y, para obra nueva, IVA del 10&nbsp;% más AJD (del 0,5&nbsp;% al 1,5&nbsp;%). Los gastos de notaría, registro y gestoría son estimaciones editables en la propia calculadora. Desde la Ley 5/2019, los gastos de la escritura del préstamo los paga el banco, no el comprador, y por eso no se suman aquí.</p>
-      <h3>Autopromotor</h3>
-      <p>El modo autopromotor suma terreno, construcción, IVA del 10&nbsp;% sobre la obra, AJD de la declaración de obra nueva, licencias y proyecto, y calcula la hipoteca sobre el coste total del proyecto. El dinero se dispone por certificaciones de obra y, si eliges carencia, durante la obra solo pagas intereses de lo dispuesto.</p>
-      <h3>Lo que esta calculadora no hace</h3>
-      <p>No guarda ni envía tus datos: todo el cálculo ocurre en tu navegador. Tampoco es una oferta ni asesoramiento financiero. La cifra vinculante es la de la FEIN que el banco debe entregarte antes de firmar.</p>
-    </div>
-  </section>
-
   <!-- ============ GUIDE CARDS ============ -->
   <div class="cols3" style="margin-bottom:20px">
     <div class="mini">
       <h3>Fija, variable o mixta</h3>
-      <p>Con la <strong>fija</strong>, la cuota no cambia en 30 años: 607,11&nbsp;€ al mes para 144.000&nbsp;€ al 3&nbsp;%. Con la <strong>variable</strong>, la cuota se revisa con el euríbor y puede moverse unos 80&nbsp;€ al mes por cada punto. La <strong>mixta</strong> fija el tipo los primeros años — aquí, 5 años al 2,60&nbsp;% — y después pasa a variable.</p>
+      <p>Con la <strong>fija</strong>, la cuota no cambia nunca: pagas tranquilidad. Con la <strong>variable</strong>, la cuota se revisa con el euríbor: puede salir más barata o encarecerse. La <strong>mixta</strong> combina un tramo fijo inicial (5–10 años) con variable después.</p>
     </div>
     <div class="mini">
       <h3>TIN y TAE no son lo mismo</h3>
-      <p>El <strong>TIN</strong> es el interés puro y es el que fija tu cuota. La <strong>TAE</strong> añade comisiones, seguros y gastos: en el ejemplo de esta página, con el TIN al 3&nbsp;%, la TAE estimada es del 3,06&nbsp;%. Compara ofertas por la TAE, no por la cuota, porque dos hipotecas con la misma cuota pueden costar muy distinto.</p>
+      <p>El <strong>TIN</strong> es el interés puro del préstamo y es el que determina tu cuota. La <strong>TAE</strong> suma además comisiones, seguros y gastos, y es la cifra que debes comparar entre bancos porque refleja el coste real. Arriba puedes estimarla con tus propios datos.</p>
     </div>
     <div class="mini">
       <h3>Cuánto necesitas ahorrar</h3>
-      <p>El banco financia hasta el 80&nbsp;% del precio, así que necesitas la entrada más los gastos. Para una vivienda de 180.000&nbsp;€ en Madrid: 36.000&nbsp;€ de entrada más 12.950&nbsp;€ de gastos e impuestos, <strong>48.950&nbsp;€ en total</strong> el día de la firma, según calcula esta página.</p>
+      <p>Como orientación: el 20&nbsp;% del precio como entrada (si el banco financia el 80&nbsp;%) más alrededor de un 10&nbsp;% en impuestos y gastos. Para una vivienda de 180.000&nbsp;€, unos 54.000&nbsp;€ en total.</p>
     </div>
   </div>
 
   <!-- ============ CUOTAS POR IMPORTE ============ -->
   <section aria-labelledby="h-importes">
     <h2 class="section-h" id="cuotas-importe">Cuánto se paga de hipoteca según el importe</h2>
-    <p class="section-sub" id="h-importes">Cuánto se paga al mes por cada importe, con el sistema francés y el TIN constante. Son las cifras que salen de la misma fórmula que usa la calculadora de arriba; si tu caso no está en la tabla, calcúlalo ahí con tu tipo y tu plazo.</p>
+    <p class="section-sub" id="h-importes">La pregunta más buscada: «¿cuánto pago al mes por una hipoteca de X euros?». Estas son las cuotas exactas con el sistema francés para los importes más habituales. Si tu caso no está en la tabla, calcúlalo arriba con tu tipo y tu plazo.</p>
     <div class="card">
       <table class="plain" aria-label="Cuota mensual según importe del préstamo">
         <thead><tr><th>Préstamo</th><th>Al 2,50 % · 30 años</th><th>Al 3,00 % · 30 años</th><th>Al 3,00 % · 25 años</th><th>Al 3,50 % · 30 años</th></tr></thead>
@@ -689,7 +649,7 @@
   <!-- ============ GASTOS POR COMUNIDAD ============ -->
   <section aria-labelledby="h-comunidades">
     <h2 class="section-h" id="gastos-comunidad">Impuestos al comprar vivienda: ITP y AJD por comunidad autónoma</h2>
-    <p class="section-sub" id="h-comunidades">Tipos generales vigentes para la compra de vivienda habitual, revisados en diciembre de 2025. Son los que usa la calculadora. Cada comunidad puede aprobar tipos reducidos con requisitos: revísalos antes de firmar, porque cambian con cada ley de presupuestos.</p>
+    <p class="section-sub" id="h-comunidades">Tipos generales vigentes para la compra de vivienda habitual. Son los que usa la calculadora. Cada comunidad puede aprobar tipos reducidos con requisitos: revísalos antes de firmar.</p>
     <div class="card">
       <table class="plain" aria-label="Tipos de ITP y AJD por comunidad autónoma">
         <thead><tr><th>Comunidad autónoma</th><th>ITP (2ª mano)</th><th>AJD (obra nueva)</th></tr></thead>
@@ -725,7 +685,7 @@
   <!-- ============ GUIA COMPRA ============ -->
   <section aria-labelledby="h-guia">
     <h2 class="section-h" id="guia-compra">Cómo pedir una hipoteca, paso a paso</h2>
-    <p class="section-sub" id="h-guia">El proceso completo, desde que miras pisos hasta que te entregan las llaves. La mayoría de los errores caros se cometen antes de la firma, no en ella.</p>
+    <p class="section-sub" id="h-guia">El proceso completo, desde que miras pisos hasta que te entregan las llaves. Contarlo bien evita la mayoría de errores caros.</p>
     <div class="card">
       <ol class="steps">
         <li><strong>Calcula tu presupuesto real.</strong> Suma tus ahorros y réstales el colchón de emergencia. La vivienda que puedes comprar es: ahorros ÷ 0,30 aproximadamente (20&nbsp;% de entrada + ~10&nbsp;% de gastos), siempre que la cuota resultante no supere el 30–35&nbsp;% de tus ingresos netos.</li>
@@ -857,30 +817,6 @@
     </details>
   </section>
 
-  <!-- ============ FUENTES Y SOBRE ============ -->
-  <section aria-labelledby="h-fuentes">
-    <h2 class="section-h" id="fuentes">Fuentes y metodología</h2>
-    <p class="section-sub">Las cifras de esta página se apoyan en la normativa vigente y en la metodología del Banco de España. Los tipos autonómicos se revisan al inicio de cada año.</p>
-    <div class="card">
-      <ul class="sources">
-        <li><strong>Ley 5/2019, de 15 de marzo, reguladora de los contratos de crédito inmobiliario</strong> — reparto de gastos entre banco y comprador, FEIN y FiAE, límites a la comisión por amortización anticipada. Texto oficial en <a href="https://www.boe.es/" target="_blank" rel="noopener">boe.es</a>.</li>
-        <li><strong>Banco de España</strong> — metodología de cálculo de la TAE y de la amortización por el sistema francés, y criterios de transparencia de las ofertas hipotecarias. Consulta en <a href="https://www.bde.es/" target="_blank" rel="noopener">bde.es</a>.</li>
-        <li><strong>Normativa tributaria autonómica</strong> — tipos generales de ITP y AJD de las 19 comunidades y ciudades autónomas, recogidos en sus leyes de presupuestos y en la normativa de cada comunidad. Los tipos reducidos y bonificaciones (jóvenes, familias numerosas, discapacidad, vivienda protegida) dependen de requisitos autonómicos y cambian cada año: antes de firmar, confirma el tipo que te corresponde con tu notaría o gestoría.</li>
-        <li><strong>Euríbor</strong> — índice de referencia de las hipotecas variables en España. La simulación lo mantiene constante para poder comparar; tu cuota real se recalculará en cada revisión con el euríbor vigente.</li>
-      </ul>
-      <p class="note">Última revisión de tipos: diciembre de 2025. Si una comunidad ha cambiado sus tipos desde entonces, la cifra correcta es la de su normativa vigente, no la de esta página.</p>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-sobre">
-    <h2 class="section-h" id="sobre-web">Sobre esta web</h2>
-    <div class="card">
-      <p>hipotecalmes.es es una web independiente sobre financiación de vivienda en España. No hay ningún banco detrás, no vendemos hipotecas y no recibimos comisiones por recomendar ninguna entidad: la calculadora sirve para comparar ofertas, no para colocarlas.</p>
-      <p>Todo lo que ves aquí es orientativo. Los tipos, los impuestos y los gastos cambian, y cada banco valora cada caso de forma distinta. Antes de firmar, la única cifra que cuenta es la de la oferta vinculante del banco (la FEIN), revisada con el notario en el acta previa.</p>
-      <p>La web no tiene registro de usuarios ni formularios: los datos que introduces en la calculadora no salen de tu navegador. Si encuentras un error en un tipo impositivo o en un cálculo, o quieres sugerir una mejora, escríbenos a <a href="#contacto">la dirección de contacto de esta página</a>. Es la única vía de contacto de esta web.</p>
-    </div>
-  </section>
-
   <!-- ============ LEGAL ============ -->
   <section aria-labelledby="h-legal">
     <h2 class="section-h" id="legal">Información legal</h2>
@@ -919,30 +855,50 @@
     </div>
   </section>
 
+  <!-- ============ GIT PACK ============ -->
+  <section aria-labelledby="h-git">
+    <h2 class="section-h" id="h-git">Archivos para subir a Git junto a esta página</h2>
+    <p class="section-sub">La web es un único <span class="mono">index.html</span> sin dependencias de servidor. Para desplegarla en IONOS con el dominio hipotecalmes.es, sube estos tres archivos a la raíz del repositorio. Los dos siguientes se copian tal cual:</p>
+    <div class="card">
+      <h3>robots.txt</h3>
+      <pre class="code" id="robots-txt">User-agent: *
+Allow: /
 
+Sitemap: https://hipotecalmes.es/sitemap.xml</pre>
+      <button type="button" class="btn ghost" data-copy="robots-txt">Copiar robots.txt</button>
+      <h3 style="margin-top:26px">sitemap.xml</h3>
+      <pre class="code" id="sitemap-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://hipotecalmes.es/&lt;/loc&gt;
+    &lt;changefreq&gt;monthly&lt;/changefreq&gt;
+    &lt;priority&gt;1.0&lt;/priority&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</pre>
+      <button type="button" class="btn ghost" data-copy="sitemap-xml">Copiar sitemap.xml</button>
+      <h3 style="margin-top:26px">Lista de comprobación antes de publicar</h3>
+      <ul class="check">
+        <li>Crear el buzón contacto@hipotecalmes.es y comprobar que recibe correo antes de publicar.</li>
+        <li>Registrar el dominio hipotecalmes.es y apuntar el DNS en Cloudflare hacia el hosting de IONOS, con HTTPS activo.</li>
+        <li>Subir index.html, robots.txt y sitemap.xml a la raíz del repositorio y desplegar.</li>
+        <li>Dar de alta la web en Google Search Console y enviar el sitemap.</li>
+        <li>Solicitar Google AdSense solo cuando la web esté publicada con estos textos legales completos, y activar entonces la plataforma de consentimiento de cookies (CMP) que exige Google en el EEE.</li>
+        <li>Revisar los tipos de ITP y AJD al inicio de cada año: algunas comunidades los cambian en sus leyes de presupuestos.</li>
+      </ul>
+      <p class="note" id="git-copy-status" aria-live="polite"></p>
+    </div>
+  </section>
 </div>
 
 <footer>
-  <div class="foot-in">
-    <p class="foot-brand">hipotecalmes.es</p>
-    <p>Publicación independiente sobre financiación de vivienda en España. Calculadora orientativa: no es una oferta ni asesoramiento financiero.</p>
-    <nav aria-label="Enlaces del pie">
-      <a href="#calculadora">Calculadora</a>
-      <a href="#como-calculamos">Cómo calculamos</a>
-      <a href="#cuotas-importe">Cuotas por importe</a>
-      <a href="#gastos-comunidad">Gastos por comunidad</a>
-      <a href="#guia-compra">Guía de compra</a>
-      <a href="#autopromotor">Autopromotor</a>
-      <a href="#fuentes">Fuentes</a>
-      <a href="#faq">Preguntas frecuentes</a>
-      <a href="#aviso-legal">Aviso legal</a>
-      <a href="#privacidad">Privacidad</a>
-      <a href="#cookies">Cookies</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-    <p>Actualizado: diciembre de 2025. Los tipos de ITP y AJD son los tipos generales vigentes en cada comunidad autónoma, sin bonificaciones ni tipos reducidos, y los gastos de notaría, registro y gestoría son estimaciones que varían según el precio y la notaría. Antes de firmar, revisa siempre la FEIN y la FiAE que el banco está obligado a entregarte. Fuentes de referencia: Ley 5/2019 de contratos de crédito inmobiliario, normativa tributaria autonómica y metodología de cálculo del Banco de España.</p>
-    <p>Contacto: contacto@hipotecalmes.es</p>
-  </div>
+  <nav aria-label="Enlaces legales">
+    <a href="#aviso-legal">Aviso legal</a>
+    <a href="#privacidad">Privacidad</a>
+    <a href="#cookies">Cookies</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#calculadora">Calculadora</a>
+  </nav>
+  Calculadora orientativa. Los tipos de ITP y AJD son los tipos generales vigentes en cada comunidad autónoma, sin bonificaciones ni tipos reducidos, y los gastos de notaría, registro y gestoría son estimaciones que varían según el precio y la notaría. Antes de firmar, revisa siempre la FEIN y la FiAE que el banco está obligado a entregarte. Fuentes de referencia: Ley 5/2019 de contratos de crédito inmobiliario, normativa tributaria autonómica y metodología de cálculo del Banco de España.
 </footer>
 
 <script>
@@ -1125,10 +1081,10 @@
       var hTot = (y.capital+y.interes)/max*(base-top);
       var hInt = (y.interes)/max*(base-top);
       var hCap = hTot - hInt;
-      parts += "<rect x='"+x.toFixed(1)+"' y='"+(base-hTot).toFixed(1)+"' width='"+bw+"' height='"+Math.max(hCap,0).toFixed(1)+"' fill='#14384a'><title>Año "+y.anio+": capital "+fmt.format(y.capital)+"</title></rect>";
-      parts += "<rect x='"+x.toFixed(1)+"' y='"+(base-hInt).toFixed(1)+"' width='"+bw+"' height='"+Math.max(hInt,0).toFixed(1)+"' fill='#b08d4f'><title>Año "+y.anio+": intereses "+fmt.format(y.interes)+"</title></rect>";
+      parts += "<rect x='"+x.toFixed(1)+"' y='"+(base-hTot).toFixed(1)+"' width='"+bw+"' height='"+Math.max(hCap,0).toFixed(1)+"' fill='#0b4f5c'><title>Año "+y.anio+": capital "+fmt.format(y.capital)+"</title></rect>";
+      parts += "<rect x='"+x.toFixed(1)+"' y='"+(base-hInt).toFixed(1)+"' width='"+bw+"' height='"+Math.max(hInt,0).toFixed(1)+"' fill='#e8a317'><title>Año "+y.anio+": intereses "+fmt.format(y.interes)+"</title></rect>";
     });
-    parts += "<line x1='0' y1='"+base+"' x2='"+W+"' y2='"+base+"' stroke='#c9c2b4' stroke-width='1'/>";
+    parts += "<line x1='0' y1='"+base+"' x2='"+W+"' y2='"+base+"' stroke='#9db4ba' stroke-width='1'/>";
     svg.innerHTML = parts;
   }
 
@@ -1373,6 +1329,12 @@
   });
   $("btn-copiar").addEventListener("click", function(){
     copyText(lastSummary, $("copy-status"), "Resumen copiado al portapapeles.");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var el = $(btn.getAttribute("data-copy"));
+      if (el) copyText(el.textContent, $("git-copy-status"), "Copiado al portapapeles.");
+    });
   });
 
   calc();
